@@ -46,3 +46,8 @@ dap.configurations.python = {
 }
 EOF
 ```
+
+
+## Java
+
+For Java there is [java-debug](https://github.com/microsoft/java-debug) which is an extension to [eclipse.jdt.ls](https://github.com/eclipse/eclipse.jdt.ls). The debug-adapter is launched via a LSP command. [nvim-jdtls](https://github.com/mfussenegger/nvim-jdtls) is a plugin which provides extension for the LSP client built-into neovim and provides [integration with nvim-dap](https://github.com/mfussenegger/nvim-jdtls#nvim-dap).
