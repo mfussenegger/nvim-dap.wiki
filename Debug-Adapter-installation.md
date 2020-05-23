@@ -122,3 +122,21 @@ Now you should be able to debug a Rust or C/C++ binary (compiled with `-g` flag!
 
 The first time you run it, the debug adapter will complain about a missing file `nvim-dap.something`. Just create this file. It is already there but has the name `cppdbg.something`.
 
+## C/C++/Rust (via lldb-vscode)
+
+Modern LLVM installations come with a binary called `lldb-vscode` (or `lldb-vscode-11`).
+Use the same function as with `vscode-cpptools` but use `lldb` as `mi_mode` and the following adapter configuration:
+```lua
+    dap.adapters.lldb = {
+      attach = {
+        pidProperty = "pid",
+        pidSelect = "ask"
+      },
+      command = 'lldb-vscode', -- my binary was called 'lldb-vscode-11'
+      env = {
+        LLDB_LAUNCH_FLAG_LAUNCH_IN_TTY = "YES"
+      },
+      name = "lldb"
+    }
+```
+
