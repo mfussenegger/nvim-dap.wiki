@@ -55,7 +55,7 @@ For Java there is [java-debug](https://github.com/microsoft/java-debug) which is
 
 ## C/C++/Rust (via [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools))
 
-Install [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools). You can do this by downloading the [VS Code extenion](https://github.com/microsoft/vscode-cpptools/releases) and unpack it somewhere. Lazy people can install their debug adapters by using [vimspector](https://github.com/puremourning/vimspector):
+Install [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools). You can do this by downloading the [VS Code extension](https://github.com/microsoft/vscode-cpptools/releases) and unpack it somewhere. Lazy people can install their debug adapters by using [vimspector](https://github.com/puremourning/vimspector):
 
 ```vim
     Plug 'puremourning/vimspector', { 'do': 'python3 install_gadget.py --all'}
@@ -118,7 +118,7 @@ vim.cmd [[
     command! -complete=file -nargs=* DebugRust lua require "my_debug".start_c_debugger({<f-args>}, "gdb", "rust-gdb")
 ]]
 ```
-Now you should be able to debug a Rust or C/C++ binary (compiled with `-g` flag!) with a vim command `:DebugC main "Hello World!"` or `:DebugRust target/debug/myrustprogram`. `:DebugC` will remember your last target so you can leave away the arguments when using it the second time. 
+Now you should be able to debug a Rust or C/C++ binary (compiled with `-g` flag!) with a vim command `:DebugC main "Hello World!"` or `:DebugRust target/debug/myrustprogram`. `:DebugC` will remember your last target. So you can leave away the arguments when using it the second time. 
 
 The first time you run it, the debug adapter will complain about a missing file `nvim-dap.something`. Just create this file. It is already there but has the name `cppdbg.something`.
 
