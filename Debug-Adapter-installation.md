@@ -75,7 +75,7 @@ Configuration for the debug adapter (adapt `command` if you are not using vimspe
 ```
 
 Create a small function and commands to launch the debug adapter (adapt to your own needs! E.g. remove `dap.repl.open()`.)
-```
+```lua
 -- In a file lua/my_debug.lua
 local M = {}
 local last_gdb_config
