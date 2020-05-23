@@ -110,7 +110,7 @@ return M
 ```
 
 ```lua
--- in your init.lua
+-- in your init.lua (or copy the lines with command! in your init.vim)
 vim.cmd [[
     command! -complete=file -nargs=* DebugC lua require "my_debug".start_c_debugger({<f-args>}, "gdb")
 ]]
