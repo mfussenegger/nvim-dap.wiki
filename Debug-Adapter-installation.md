@@ -51,3 +51,74 @@ EOF
 ## Java
 
 For Java there is [java-debug](https://github.com/microsoft/java-debug) which is an extension to [eclipse.jdt.ls](https://github.com/eclipse/eclipse.jdt.ls). The debug-adapter is launched via a LSP command. [nvim-jdtls](https://github.com/mfussenegger/nvim-jdtls) is a plugin which provides extension for the LSP client built-into neovim and provides [integration with nvim-dap](https://github.com/mfussenegger/nvim-jdtls#nvim-dap).
+
+
+## C/C++/Rust (via [vscode-cpp](https://github.com/Microsoft/vscode-cpptools))
+
+Install [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools). You can do this by downloading the [VS Code extenion](https://github.com/microsoft/vscode-cpptools/releases) and unpack it somewhere. Lazy people can install their debug adapters by using [vimspector](https://github.com/puremourning/vimspector):
+
+```vim
+    Plug 'puremourning/vimspector', { 'do': 'python3 install_gadget.py --all'}
+``` 
+Configuration for the debug adapter (adapt `command` if you are not using vimspector`)
+```lua
+    local dap = require 'dap'
+    dap.adapters.cpp = {
+        name = "cppdbg",
+        command = vim.api.nvim_get_runtime_file("gadgets/linux/vscode-cpptools/debugAdapters/OpenDebugAD7", false)[1],
+        args = {},
+        attach = {
+            pidProperty = "processId",
+            pidSelect = "ask"
+        }
+    }
+```
+
+Create a small function and commands to launch the debug adapter (adapt to your own needs! E.g. remove `dap.repl.open()`.)
+```
+-- In a file lua/my_debug.lua
+local M
+local last_gdb_config
+
+M.start_c_debugger = function(args, mi_mode, mi_debugger_path)
+    local dap = require "dap"
+    if args and #args > 0 then
+        last_gdb_config = {
+            type = "cpp",
+            name = args[1],
+            request = "launch",
+            program = table.remove(args, 1),
+            args = args,
+            cwd = vim.fn.getcwd(),
+            environment = {},
+            externalConsole = true,
+            MIMode = mi_mode or "gdb",
+            MIDebuggerPath = mi_debugger_path
+          }
+    end
+
+    if not last_gdb_config then
+        print('No binary to debug set! Use ":DebugC <binary> <args>" or ":DebugRust <binary> <args>"')
+        return
+    end
+
+    dap.launch(dap.adapters.cpp, last_gdb_config)
+    dap.repl.open()
+end
+
+return M
+```
+
+```lua
+-- in your init.lua
+vim.cmd [[
+    command! -complete=file -nargs=* DebugC lua require "my_debug".start_c_debugger({<f-args>}, "gdb")
+]]
+vim.cmd [[
+    command! -complete=file -nargs=* DebugRust lua require "my_debug".start_c_debugger({<f-args>}, "gdb", "rust-gdb")
+]]
+```
+Now you should be able to debug a Rust or C/C++ binary (compiled with `-g` flag!) with a vim command `:DebugC main "Hello World!"` or `:DebugRust target/debug/myrustprogram`. `:DebugC` will remember your last target so you can leave away the arguments when using it the second time. 
+
+The first time you run it, the debug adapter will complain about a missing file `nvim-dap.something`. Just create this file. It is already there but has the name `cppdbg.something`.
+
