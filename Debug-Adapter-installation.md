@@ -53,7 +53,7 @@ EOF
 For Java there is [java-debug](https://github.com/microsoft/java-debug) which is an extension to [eclipse.jdt.ls](https://github.com/eclipse/eclipse.jdt.ls). The debug-adapter is launched via a LSP command. [nvim-jdtls](https://github.com/mfussenegger/nvim-jdtls) is a plugin which provides extension for the LSP client built-into neovim and provides [integration with nvim-dap](https://github.com/mfussenegger/nvim-jdtls#nvim-dap).
 
 
-## C/C++/Rust (via [vscode-cpp](https://github.com/Microsoft/vscode-cpptools))
+## C/C++/Rust (via [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools))
 
 Install [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools). You can do this by downloading the [VS Code extenion](https://github.com/microsoft/vscode-cpptools/releases) and unpack it somewhere. Lazy people can install their debug adapters by using [vimspector](https://github.com/puremourning/vimspector):
 
