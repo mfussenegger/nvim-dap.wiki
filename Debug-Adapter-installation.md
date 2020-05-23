@@ -139,4 +139,5 @@ Use the same function as with `vscode-cpptools` but use `lldb` as `mi_mode` and 
       name = "lldb"
     }
 ```
+An installation of vscode-cpptools is not necessary.
 
