@@ -127,7 +127,7 @@ The first time you run it, the debug adapter will complain about a missing file 
 Modern LLVM installations come with a binary called `lldb-vscode` (or `lldb-vscode-11`).
 Use the same function as with `vscode-cpptools` but use `lldb` as `mi_mode` and the following adapter configuration:
 ```lua
-    dap.adapters.lldb = {
+    dap.adapters.cpp = {
       attach = {
         pidProperty = "pid",
         pidSelect = "ask"
