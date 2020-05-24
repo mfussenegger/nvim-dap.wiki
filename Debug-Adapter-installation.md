@@ -125,7 +125,7 @@ The first time you run it, the debug adapter will complain about a missing file 
 ## C/C++/Rust (via lldb-vscode)
 
 Modern LLVM installations come with a binary called `lldb-vscode` (or `lldb-vscode-11`).
-Use the same function as with `vscode-cpptools` but use `lldb` as `mi_mode` and the following adapter configuration:
+Use the same function as with `vscode-cpptools` and the following adapter configuration:
 ```lua
     dap.adapters.cpp = {
       attach = {
