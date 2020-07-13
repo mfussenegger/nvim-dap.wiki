@@ -98,7 +98,7 @@ M.start_c_debugger = function(args, mi_mode, mi_debugger_path)
             program = table.remove(args, 1),
             args = args,
             cwd = vim.fn.getcwd(),
-            environment = {},
+            env = {"VAR1=value1", "VAR2=value"}, -- environment variables are set via `ENV_VAR_NAME=value` pairs
             externalConsole = true,
             MIMode = mi_mode or "gdb",
             MIDebuggerPath = mi_debugger_path
@@ -129,6 +129,25 @@ vim.cmd [[
 Now you should be able to debug a Rust or C/C++ binary (compiled with `-g` flag!) with a vim command `:DebugC main "Hello World!"` or `:DebugRust target/debug/myrustprogram`. `:DebugC` will remember your last target. So you can leave away the arguments when using it the second time. 
 
 The first time you run it, the debug adapter will complain about a missing file `nvim-dap.something`. Just create this file. It is already there but has the name `cppdbg.something`.
+
+
+### Environment variables
+
+
+`lldb-vscode` by default doesn't inherit the environment variables from the parent. If you want to inherit them, use something like this:
+
+```lua
+  env = function()
+    local variables = {}
+    for k, v in pairs(vim.fn.environ()) do
+      table.insert(variables, string.format("%s=%s", k, v))
+    end
+    return variables
+  end,
+```
+
+Within the `last_gdb_config` block further above.
+
 
 ## C/C++/Rust (via lldb-vscode)
 
