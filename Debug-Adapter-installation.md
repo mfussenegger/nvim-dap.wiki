@@ -71,6 +71,7 @@ Configuration for the debug adapter (adapt `command` if you are not using vimspe
 ```lua
     local dap = require 'dap'
     dap.adapters.cpp = {
+        type = 'executable',
         name = "cppdbg",
         command = vim.api.nvim_get_runtime_file("gadgets/linux/vscode-cpptools/debugAdapters/OpenDebugAD7", false)[1],
         args = {},
@@ -109,7 +110,7 @@ M.start_c_debugger = function(args, mi_mode, mi_debugger_path)
         return
     end
 
-    dap.launch(dap.adapters.cpp, last_gdb_config)
+    dap.run(last_gdb_config)
     dap.repl.open()
 end
 
@@ -135,6 +136,7 @@ Modern LLVM installations come with a binary called `lldb-vscode` (or `lldb-vsco
 Use the same function as with `vscode-cpptools` and the following adapter configuration:
 ```lua
     dap.adapters.cpp = {
+      type = 'executable',
       attach = {
         pidProperty = "pid",
         pidSelect = "ask"
