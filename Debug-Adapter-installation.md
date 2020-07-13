@@ -1,4 +1,15 @@
 
+Some examples below are in lua, if you want to set up `nvim-dap` in a `.vim` file, you have to wrap the code blocks like this:
+
+```
+lua <<EOF
+-- lua code goes here
+EOF
+```
+
+See `:help lua-commands`
+
+
 ## Python
 
 Install [debugpy](https://github.com/microsoft/debugpy)
@@ -11,20 +22,17 @@ path/to/virtualenvs/debugpy/bin/python -m pip install debugpy
 Configure the adapter (see `:help dap-adapters`):
 
 
-```
-lua << EOF
+```lua
 local dap = require('dap')
 dap.adapters.python = {
   type = 'executable';
   command = 'path/to/virtualenvs/debugpy/bin/python';
   args = { '-m', 'debugpy.adapter' };
 }
-EOF
 ```
 
 
-```
-lua << EOF
+```lua
 local dap = require('dap')
 dap.configurations.python = {
   {
@@ -44,7 +52,6 @@ dap.configurations.python = {
     end;
   },
 }
-EOF
 ```
 
 
