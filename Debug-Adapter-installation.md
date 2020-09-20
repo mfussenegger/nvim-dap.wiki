@@ -202,7 +202,7 @@ M.mock_debug = function()
         type = "mock",
         request = "launch",
         name = "mock test",
-        program = "/home/stephan/projects/vscode-mock-debug/readme.md",
+        program = "/path/to/a/readme.md",
         stopOnEntry = true,
         debugServer = 4711
     }
