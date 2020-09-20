@@ -169,3 +169,47 @@ Use the same function as with `vscode-cpptools` and the following adapter config
 ```
 An installation of vscode-cpptools is not necessary.
 
+
+
+## Mockdebug
+
+Vscode offers a [mock implementation for a debug adapter for testing](https://github.com/Microsoft/vscode-mock-debug). It can "debug" READMEs.
+
+Clone the repo and run npm:
+
+```bash
+git clone https://github.com/Microsoft/vscode-mock-debug.git
+cd vscode-mock-debug
+npm install
+```
+
+```lua
+  local dap = require "dap"
+  dap.adapters.markdown = {
+    type = "executable",
+    name = "mockdebug",
+    command = "node",
+    args = {"./out/debugAdapter.js"},
+    cwd = "path/to/vscode-mock-debug/"
+  }
+```
+```lua
+-- in a file "lua/my_debug.lua"
+local M = {}
+M.mock_debug = function()
+    local dap = require "dap"
+    local config = {
+        type = "mock",
+        request = "launch",
+        name = "mock test",
+        program = "/home/stephan/projects/vscode-mock-debug/readme.md",
+        stopOnEntry = true,
+        debugServer = 4711
+    }
+    dap.launch(dap.adapters.markdown, config)
+end
+vim.cmd [[
+    command! MockDebug lua require "my_debug".mock_debug()
+]]
+return M
+```
