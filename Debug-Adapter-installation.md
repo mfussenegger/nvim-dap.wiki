@@ -202,26 +202,15 @@ npm install
     args = {"./out/debugAdapter.js"},
     cwd = "path/to/vscode-mock-debug/"
   }
-```
-```lua
--- in a file "lua/my_debug.lua"
-local M = {}
-M.mock_debug = function()
-    local dap = require "dap"
-    local config = {
+
+  dap.configurations.markdown = {
         type = "mock",
         request = "launch",
         name = "mock test",
         program = "/path/to/a/readme.md",
         stopOnEntry = true,
         debugServer = 4711
-    }
-    dap.launch(dap.adapters.markdown, config)
-end
-vim.cmd [[
-    command! MockDebug lua require "my_debug".mock_debug()
-]]
-return M
+   }
 ```
 
 ## Go
