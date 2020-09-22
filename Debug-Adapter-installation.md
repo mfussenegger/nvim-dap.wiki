@@ -1,3 +1,13 @@
+### Contents
+
+- [Python](#Python)
+- [Java](#Java)
+- [Mockdebug](#Mockdebug)
+- [C/C++/Rust](#ccrust-via-lldb-vscode)
+- [Go](#Go)
+
+---
+
 
 Some examples below are in lua, if you want to set up `nvim-dap` in a `.vim` file, you have to wrap the code blocks like this:
 
@@ -212,4 +222,35 @@ vim.cmd [[
     command! MockDebug lua require "my_debug".mock_debug()
 ]]
 return M
+```
+
+## Go
+
+- Install [delve](https://github.com/go-delve/delve/tree/master/Documentation/installation)
+  - `go get github.com/go-delve/delve/cmd/dlv`
+  - or via package manager (`pacman -S delve`)
+- Install [vscode-go](https://github.com/golang/vscode-go)
+  - `git clone https://github.com/golang/vscode-go`
+  - `cd vscode-go`
+  - `npm run compile`
+
+- Add the adapter and configuration:
+
+
+```lua
+dap.adapters.go = {
+  type = 'executable';
+  command = 'node';
+  args = {os.getenv('HOME') .. '/dev/golang/vscode-go/dist/debugAdapter.js'};
+}
+dap.configurations.go = {
+  {
+    type = 'go';
+    name = 'Debug';
+    request = 'launch';
+    showLog = false;
+    program = "${file}";
+    dlvToolPath = '/usr/bin/dlv'  -- Adjust to where delve is installed
+  },
+}
 ```
