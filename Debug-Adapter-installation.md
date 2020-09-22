@@ -204,12 +204,14 @@ Add the adapter and configuration:
   }
 
   dap.configurations.markdown = {
+     {
         type = "mock",
         request = "launch",
         name = "mock test",
         program = "/path/to/a/readme.md",
         stopOnEntry = true,
         debugServer = 4711
+     }
    }
 ```
 
