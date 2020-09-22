@@ -192,7 +192,7 @@ git clone https://github.com/Microsoft/vscode-mock-debug.git
 cd vscode-mock-debug
 npm install
 ```
-
+Add the adapter and configuration:
 ```lua
   local dap = require "dap"
   dap.adapters.markdown = {
