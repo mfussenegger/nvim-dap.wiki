@@ -1,10 +1,11 @@
 ### Contents
 
-- [Python](#Python)
-- [Java](#Java)
-- [Mockdebug](#Mockdebug)
 - [C/C++/Rust](#ccrust-via-lldb-vscode)
 - [Go](#Go)
+- [Java](#Java)
+- [Mockdebug](#Mockdebug)
+- [Python](#Python)
+- [Ruby](#Ruby)
 
 ---
 
@@ -242,6 +243,31 @@ dap.configurations.go = {
     showLog = false;
     program = "${file}";
     dlvToolPath = '/usr/bin/dlv'  -- Adjust to where delve is installed
+  },
+}
+```
+
+## Ruby
+
+- Install [readapt](https://github.com/castwide/readapt)
+- Add the adapter and configuration:
+
+```lua
+local dap = require('dap')
+dap.adapters.ruby = {
+  type = 'executable';
+  command = 'bundle';
+  args = {'exec', 'readapt', 'stdio'};
+}
+
+dap.configurations.ruby = {
+  {
+    type = 'ruby';
+    request = 'launch';
+    name = 'Rails';
+    program = 'bundle';
+    programArgs = {'exec', 'rails', 's'};
+    useBundler = true;
   },
 }
 ```
