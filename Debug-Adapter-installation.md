@@ -51,7 +51,7 @@ dap.configurations.python = {
     request = 'launch';
     name = "Launch file";
     program = "${file}";
-    --console= "internalConsole"; --one out of "internalConsole", "integratedTerminal", "externalConsole" (not working for nvim-dap?)
+    --console= "internalConsole"; --one out of "internalConsole", "integratedTerminal", "externalConsole"
     pythonPath = function()
       local cwd = vim.fn.getcwd()
       if vim.fn.executable(cwd .. '/venv/bin/python') then
