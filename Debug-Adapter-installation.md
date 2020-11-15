@@ -23,6 +23,7 @@ See `:help lua-commands`
 
 ## Python
 
+
 Install [debugpy](https://github.com/microsoft/debugpy)
 
 ```
@@ -30,7 +31,8 @@ python -m venv path/to/virtualenvs/debugpy
 path/to/virtualenvs/debugpy/bin/python -m pip install debugpy
 ```
 
-Configure the adapter (see `:help dap-adapters`):
+You can then configure the adapter (see `:help dap-adapters`) manually like
+follows, or use [nvim-dap-python][1]:
 
 
 ```lua
@@ -272,3 +274,6 @@ dap.configurations.ruby = {
   },
 }
 ```
+
+
+[1]: https://github.com/mfussenegger/nvim-dap-python
