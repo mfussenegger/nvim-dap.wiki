@@ -3,7 +3,7 @@
 - [nvim-dap-virtual-text][1] - Inlines the values for variables as virtual text
   using treesitter.
 - [nvim-dap-python][2] - An extension for nvim-dap providing default configurations for python and methods to debug individual test methods or classes.
-- [nvim-jdtls][3] - Provides debugging support for Java
+- [nvim-jdtls][3] - Extensions for the built-in language server client in Neovim for eclipse.jdt.ls that also provides debugging support for Java via nvim-dap.
 - [telescope-dap.nvim][4] - Integration for nvim-dap with telescope.nvim
 
 
