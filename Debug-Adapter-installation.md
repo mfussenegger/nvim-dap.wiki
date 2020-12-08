@@ -6,6 +6,7 @@
 - [Mockdebug](#Mockdebug)
 - [Python](#Python)
 - [Ruby](#Ruby)
+- [Haskell](#Haskell)
 
 ---
 
@@ -196,7 +197,9 @@ git clone https://github.com/Microsoft/vscode-mock-debug.git
 cd vscode-mock-debug
 npm install
 ```
+
 Add the adapter and configuration:
+
 ```lua
   local dap = require "dap"
   dap.adapters.markdown = {
@@ -276,4 +279,38 @@ dap.configurations.ruby = {
 ```
 
 
+## Haskell
+
+- Install [haskell-debug-adapter][2]
+  - `stack install haskell-dap ghci-dap haskell-debug-adapter`
+- Add the adapter and configuration:
+
+
+```lua
+dap.adapters.haskell = {
+  type = 'executable';
+  command = 'haskell-debug-adapter';
+  args = {'--hackage-version=0.0.33.0'};
+}
+dap.configurations.haskell = {
+  {
+    type = 'haskell',
+    request = 'launch',
+    name = 'Debug',
+    workspace = '${workspaceFolder}',
+    startup = "${file}",
+    stopOnEntry = true,
+    logFile = vim.fn.stdpath('data') .. '/haskell-dap.log',
+    logLevel = 'WARNING',
+    ghciEnv = vim.empty_dict(),
+    ghciPrompt = "λ: ",
+    ghciInitialPrompt = "λ: ",
+    ghciCmd= "stack ghci --test --no-load --no-build --main-is TARGET --ghci-options -fprint-evld-with-show",
+  },
+}
+```
+
+
+
 [1]: https://github.com/mfussenegger/nvim-dap-python
+[2]: https://github.com/phoityne/haskell-debug-adapter
