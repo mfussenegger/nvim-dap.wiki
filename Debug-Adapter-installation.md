@@ -32,8 +32,7 @@ python -m venv path/to/virtualenvs/debugpy
 path/to/virtualenvs/debugpy/bin/python -m pip install debugpy
 ```
 
-You can then configure the adapter (see `:help dap-adapters`) manually like
-follows, or use [nvim-dap-python][1]:
+You can then either use [nvim-dap-python][1] - it comes with adapter and configurations definitions - or define them manually as follows:
 
 
 ```lua
@@ -50,12 +49,18 @@ dap.adapters.python = {
 local dap = require('dap')
 dap.configurations.python = {
   {
-    type = 'python';
+    -- The first three options are required by nvim-dap
+    type = 'python'; -- the type here established the link to the adapter definition: `dap.adapters.python`
     request = 'launch';
     name = "Launch file";
-    program = "${file}";
-    --console= "internalConsole"; --one out of "internalConsole", "integratedTerminal", "externalConsole"
+
+    -- Options below are for debugpy, see https://github.com/microsoft/debugpy/wiki/Debug-configuration-settings for supported options
+
+    program = "${file}"; -- This configuration will launch the current file if used.
     pythonPath = function()
+      -- debugpy supports launching an application with a different interpreter then the one used to launch debugpy itself.
+      -- The code below looks for a `venv` or `.venv` folder in the current directly and uses the python within.
+      -- You could adapt this - to for example use the `VIRTUAL_ENV` environment variable.
       local cwd = vim.fn.getcwd()
       if vim.fn.executable(cwd .. '/venv/bin/python') then
         return cwd .. '/venv/bin/python'
