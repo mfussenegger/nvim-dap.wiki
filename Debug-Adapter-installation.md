@@ -6,6 +6,7 @@
 - [Mockdebug](#Mockdebug)
 - [Python](#Python)
 - [Ruby](#Ruby)
+- [Dart](#Dart)
 - [Haskell](#Haskell)
 
 ---
@@ -281,6 +282,41 @@ dap.configurations.ruby = {
     useBundler = true;
   },
 }
+```
+
+## Dart
+See https://github.com/puremourning/vimspector/issues/4 for reference.
+
+This installation might change over time as the debugger doesn't officially support
+being used as a standalone, but the maintainer is trying to be accomodating however the path to the executable
+or the variables might change in the future
+
+ensure you have `node` installed
+
+  - git clone [`Dart-Code`](https://github.com/Dart-Code/Dart-Code) (the debug adapter is not avaliable as a standalone)
+  - cd into the `Dart-Code` directory and run `npx webpack --mode production`
+  - this will create `out/dist/debug.js` which is the executable file
+
+*NOTE*: your `flutterSdkPath` might not be in `~/` this can vary depending on your installation method e.g. `snap`
+
+```lua
+  dap.adapters.dart = {
+    type = "executable",
+    command = "node",
+    args = {"<path-to-Dart-Code>/out/dist/debug.js", "flutter"}
+  }
+  dap.configurations.dart = {
+    {
+      type = "dart",
+      request = "launch",
+      name = "Launch flutter",
+      dartSdkPath = os.getenv('HOME').."/flutter/bin/cache/dart-sdk/",
+      flutterSdkPath = os.getenv('HOME').."/flutter",
+      program = "${workspaceFolder}/lib/main.dart",
+      cwd = "${workspaceFolder}",
+    }
+  }
+
 ```
 
 
