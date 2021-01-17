@@ -387,5 +387,8 @@ dap.configurations.javascript = {
 ```
 
 
+Using [vscode-js-debug](https://github.com/microsoft/vscode-js-debug) is not supported because is required undocumented debug-adapter-protocol extensions.
+
+
 [1]: https://github.com/mfussenegger/nvim-dap-python
 [2]: https://github.com/phoityne/haskell-debug-adapter
