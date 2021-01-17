@@ -358,7 +358,7 @@ dap.configurations.haskell = {
 ## Javascript
 
 
-- Install [node-debug2](https://github.com/microsoft/vscode-node-debug2)
+- Install [node-debug2][3]
   - `git clone https://github.com/microsoft/vscode-node-debug2.git`
   - `cd vscode-node-debug2`
   - `npm install`
@@ -387,8 +387,11 @@ dap.configurations.javascript = {
 ```
 
 
-Using [vscode-js-debug](https://github.com/microsoft/vscode-js-debug) is not supported because is required undocumented debug-adapter-protocol extensions.
+Using [vscode-js-debug](https://github.com/microsoft/vscode-js-debug) instead
+of [node-debug2][3] is not supported because it requires undocumented
+debug-adapter-protocol extensions.
 
 
 [1]: https://github.com/mfussenegger/nvim-dap-python
 [2]: https://github.com/phoityne/haskell-debug-adapter
+[3]: https://github.com/microsoft/vscode-node-debug2
