@@ -8,6 +8,7 @@
 - [Ruby](#Ruby)
 - [Dart](#Dart)
 - [Haskell](#Haskell)
+- [Javascript/Node](#Javascript)
 
 ---
 
@@ -354,6 +355,36 @@ dap.configurations.haskell = {
 }
 ```
 
+## Javascript
+
+
+- Install [node-debug2](https://github.com/microsoft/vscode-node-debug2)
+  - `git clone https://github.com/microsoft/vscode-node-debug2.git`
+  - `cd vscode-node-debug2`
+  - `npm install`
+  - `gulp build`
+
+- Add the adapter and configuration:
+
+
+```lua
+dap.adapters.node2 = {
+  type = 'executable',
+  command = 'node',
+  args = {os.getenv('HOME') .. '/dev/microsoft/vscode-node-debug2/out/src/nodeDebug.js'},
+}
+dap.configurations.javascript = {
+  {
+    type = 'node2',
+    request = 'launch',
+    program = '${file}',
+    cwd = vim.fn.getcwd(),
+    sourceMaps = true,
+    protocol = 'inspector',
+    console = 'integratedTerminal',
+  },
+}
+```
 
 
 [1]: https://github.com/mfussenegger/nvim-dap-python
