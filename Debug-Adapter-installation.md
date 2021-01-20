@@ -257,7 +257,7 @@ dap.configurations.go = {
     request = 'launch';
     showLog = false;
     program = "${file}";
-    dlvToolPath = '/usr/bin/dlv'  -- Adjust to where delve is installed
+    dlvToolPath = vim.fn.exepath('dlv')  -- Adjust to where delve is installed
   },
 }
 ```
