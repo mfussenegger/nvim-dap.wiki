@@ -9,6 +9,7 @@ This page is for various configuration snippets that might be useful.
 
 
 ```lua
+local dap = require('dap')
 local keymap_restore = {}
 dap.custom_event_handlers['event_initialized']['me'] = function()
   for _, buf in pairs(api.nvim_list_bufs()) do
