@@ -2,6 +2,7 @@
 
 - [C/C++/Rust](#ccrust-via-lldb-vscode)
 - [Go](#Go)
+- [Go (using delve directly)](#go-using-delve-directly)
 - [Java](#Java)
 - [Mockdebug](#Mockdebug)
 - [Python](#Python)
@@ -260,6 +261,61 @@ dap.configurations.go = {
     dlvToolPath = vim.fn.exepath('dlv')  -- Adjust to where delve is installed
   },
 }
+```
+
+## Go (using delve directly)
+
+Install delve
+```bash
+go get -u github.com/go-delve/delve/cmd/dlv
+```
+
+Something is wrong with the `setBreakpointsRequest` on start up. The config below only works sometimes. Try as often until you can get a connection. Pleas help to the debug this issue.
+
+
+
+```lua
+  dap.adapters.go = function(callback, config)
+    local handle
+    local pid_or_err
+    local port = 38697
+    handle, pid_or_err =
+      vim.loop.spawn(
+      "dlv",
+      {
+        args = {"dap", "-l", "127.0.0.1:" .. port},
+        detached = true
+      },
+      function(code)
+        handle:close()
+        print("Delve exited with exit code: " .. code)
+      end
+    )
+     ----should we wait for delve to start???
+    --vim.defer_fn(
+    --function()
+      --dap.repl.open()
+      --callback({type = "server", host = "127.0.0.1", port = port})
+    --end,
+    --100)
+
+      dap.repl.open()
+      callback({type = "server", host = "127.0.0.1", port = port})
+  end
+  -- https://github.com/go-delve/delve/blob/master/Documentation/usage/dlv_dap.md
+  dap.configurations.go = {
+    {
+      type = "go",
+      name = "Debug",
+      request = "launch",
+      program = "${file}"
+    }
+  }
+```
+
+You may also start up delve manually (delete the spawn command in above config
+```bash
+dlv dap -l 127.0.0.1:38697 --log --log-output="dap"
 ```
 
 ## Ruby
