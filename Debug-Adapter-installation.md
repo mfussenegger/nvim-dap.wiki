@@ -192,9 +192,7 @@ Use the same function as with `vscode-cpptools` and the following adapter config
       name = "lldb"
     }
 ```
-An installation of vscode-cpptools is not necessary.
-
-
+An installation of vscode-cpptools is not necessary. Find more configuration options here: https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode#configurations
 
 ## Mockdebug
 
