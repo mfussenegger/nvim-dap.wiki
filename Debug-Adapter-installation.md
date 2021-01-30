@@ -265,7 +265,7 @@ dap.configurations.go = {
 
 ## Go (using delve directly)
 
-Newer version of delve implement the DAP directly so that it can be used without installing vscode-go.
+Newer version of delve experimentally implement the DAP directly so that it can be used without installing vscode-go.
 [More info](https://github.com/go-delve/delve/blob/master/Documentation/usage/dlv_dap.md)
 
 Install delve
