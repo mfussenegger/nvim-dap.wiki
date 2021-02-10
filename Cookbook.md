@@ -65,7 +65,7 @@ local opts = { noremap=false, silent=true }
 vim.api.nvim_buf_set_keymap( 0, 'n', '<Leader>ec',
        '<cmd>lua require"dap".continue()<CR>', opts)
 
--- <Leader>ec to reload and then continue
+-- <Leader>eC to reload and then continue
 vim.api.nvim_buf_set_keymap(0, 'n', '<Leader>eC',
     '<cmd>lua require"dap_setup".reload_continue()<CR>', opts)
 
