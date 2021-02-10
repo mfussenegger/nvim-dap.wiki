@@ -39,3 +39,35 @@ dap.custom_event_handlers['event_terminated']['me'] = function()
   keymap_restore = {}
 end
 ```
+
+
+## Reload `dap.configuration` before starting a debug session
+
+If you edit your `dap.configuration` and want to easily reload it, something like the following might come in handy.
+
+- this file is `~/.config/nvim/lua/dap_setup.lua`
+- dap.configuration is set in `~/.config/nvim/lua/dap_python.lua`
+- make sure to adjust all occurences of `dap_python` and `dap_setup` respectively
+
+```lua
+local M = {}
+local dap =  require'dap'
+
+function M.reload_continue()
+    package.loaded['dap_python'] = nil
+    require'dap_python'
+    dap.continue()
+end
+
+local opts = { noremap=false, silent=true }
+
+-- <Leader>ec to continue
+vim.api.nvim_buf_set_keymap( 0, 'n', '<Leader>ec',
+       '<cmd>lua require"dap".continue()<CR>', opts)
+
+-- <Leader>ec to reload and then continue
+vim.api.nvim_buf_set_keymap(0, 'n', '<Leader>eC',
+    '<cmd>lua require"dap_setup".reload_continue()<CR>', opts)
+
+return M
+```
