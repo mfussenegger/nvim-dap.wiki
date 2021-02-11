@@ -43,20 +43,32 @@ end
 
 ## Reload `dap.configuration` before starting a debug session
 
-If you edit your `dap.configuration` and want to easily reload it, something like the following might come in handy.
+If you configure the `dap.configurations` table in a Lua module and load that
+module via a `require` call, the module gets cached. If you then modify the
+module with the configurations the changes won't be picked up automatically.
 
-- this file is `~/.config/nvim/lua/dap_setup.lua`
-- dap.configuration is set in `~/.config/nvim/lua/dap_python.lua`
-- make sure to adjust all occurences of `dap_python` and `dap_setup` respectively
+There are two options to force load the changes:
+
+1. Read the file via `:luafile`:
+
+You could add something like `autocmd BufWritePost ~/your_dap_config_file :luafile %` in `init.vim`.
+
+
+2. Clear the Lua package cache and reload the configuration module:
+
+Assuming the following conditions:
+
+- The code below is in the file `~/.config/nvim/lua/dap_util.lua`
+- `dap.configurations` is set in `~/.config/nvim/lua/dap_config.lua`
 
 ```lua
 local M = {}
 local dap =  require'dap'
 
 function M.reload_continue()
-    package.loaded['dap_python'] = nil
-    require'dap_python'
-    dap.continue()
+  package.loaded['dap_config'] = nil
+  require('dap_config')
+  dap.continue()
 end
 
 local opts = { noremap=false, silent=true }
