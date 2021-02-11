@@ -1,3 +1,4 @@
+
 ### Contents
 
 - [C/C++/Rust](#ccrust-via-lldb-vscode)
@@ -90,15 +91,14 @@ I recommend using llvm-vscode (see next section) which does not require you to d
 Install [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools). You can do this by downloading the [VS Code extension](https://github.com/microsoft/vscode-cpptools/releases) and unpack it somewhere. Lazy people can install their debug adapters by using [vimspector](https://github.com/puremourning/vimspector):
 
 ```vim
-    Plug 'puremourning/vimspector', { 'do': 'python3 install_gadget.py --all'}
-``` 
+    Plug 'puremourning/vimspector', { 'do': 'python3 install_gadget.py --enable-c'}  ``` 
 Configuration for the debug adapter (adapt `command` if you are not using vimspector`)
 ```lua
     local dap = require 'dap'
     dap.adapters.cpp = {
         type = 'executable',
         name = "cppdbg",
-        command = vim.api.nvim_get_runtime_file("gadgets/linux/vscode-cpptools/debugAdapters/OpenDebugAD7", false)[1],
+        command = vim.api.nvim_get_runtime_file("gadgets/linux/vscode-cpptools/debugAdapters/OpenDebugAD7", false)[1], --  // ensure that vimspector is located inside the nvim runtime folder 
         args = {},
         attach = {
             pidProperty = "processId",
@@ -106,6 +106,7 @@ Configuration for the debug adapter (adapt `command` if you are not using vimspe
         }
     }
 ```
+
 
 Create a small function and commands to launch the debug adapter (adapt to your own needs! E.g. remove `dap.repl.open()`.)
 ```lua
@@ -141,6 +142,13 @@ end
 
 return M
 ```
+
+When you encounter the following error,
+```
+Stopping due to fatal error: FileNotFoundException: Could not find file "nvim-dap.ad7Engine.json"
+```
+you should rename cppdbg.ad7Engine.json to nvim-dap.ad7Engine.json in 'extension/debugAdapters/bin'.
+
 
 ```lua
 -- in your init.lua (or copy the lines with command! in your init.vim)
