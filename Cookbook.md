@@ -49,12 +49,12 @@ module with the configurations the changes won't be picked up automatically.
 
 There are two options to force load the changes:
 
-1. Read the file via `:luafile`:
+### 1. Read the file via `:luafile`:
 
 You could add something like `autocmd BufWritePost ~/your_dap_config_file :luafile %` in `init.vim`.
 
 
-2. Clear the Lua package cache and reload the configuration module:
+### 2. Clear the Lua package cache and reload the configuration module:
 
 Assuming the following conditions:
 
