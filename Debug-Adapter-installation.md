@@ -92,7 +92,8 @@ I recommend using llvm-vscode (see next section) which does not require you to d
 Install [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools). You can do this by downloading the [VS Code extension](https://github.com/microsoft/vscode-cpptools/releases) and unpack it somewhere. Lazy people can install their debug adapters by using [vimspector](https://github.com/puremourning/vimspector):
 
 ```vim
-    Plug 'puremourning/vimspector', { 'do': 'python3 install_gadget.py --enable-c'}  ``` 
+    Plug 'puremourning/vimspector', { 'do': 'python3 install_gadget.py --enable-c'}
+``` 
 Configuration for the debug adapter (adapt `command` if you are not using vimspector`)
 ```lua
     local dap = require 'dap'
