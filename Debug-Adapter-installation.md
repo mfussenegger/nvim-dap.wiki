@@ -278,12 +278,11 @@ dap.configurations.go = {
 Newer version of delve experimentally implement the DAP directly so that it can be used without installing vscode-go.
 [More info](https://github.com/go-delve/delve/blob/master/Documentation/usage/dlv_dap.md)
 
-Install delve
-```bash
-go get -u github.com/go-delve/delve/cmd/dlv
-```
+Install delve:
 
-Something is wrong with on start up (also indicated by the `setBreakpointsRequest` on starup). The config below only works sometimes. Try as often until you can get a connection. Please help to the debug this issue and fix the config!
+- `go get -u github.com/go-delve/delve/cmd/dlv`
+- or via package manager. For example `pacman -S delve`
+
 
 ```lua
   dap.adapters.go = function(callback, config)
@@ -310,7 +309,6 @@ Something is wrong with on start up (also indicated by the `setBreakpointsReques
     --end,
     --100)
 
-      dap.repl.open()
       callback({type = "server", host = "127.0.0.1", port = port})
   end
   -- https://github.com/go-delve/delve/blob/master/Documentation/usage/dlv_dap.md
