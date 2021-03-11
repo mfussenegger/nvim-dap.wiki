@@ -5,6 +5,7 @@
 - [nvim-dap-python][2] - An extension for nvim-dap providing default configurations for python and methods to debug individual test methods or classes.
 - [nvim-jdtls][3] - Extensions for the built-in language server client in Neovim for eclipse.jdt.ls that also provides debugging support for Java via nvim-dap.
 - [telescope-dap.nvim][4] - Integration for nvim-dap with telescope.nvim
+- [nvim-metals][5] - Scala/Metals plugin for the Neovim built-in LSP client. Integrates with nvim-dap to provide debug functionality.
 
 
 
@@ -12,3 +13,4 @@
 [2]: https://github.com/mfussenegger/nvim-dap-python
 [3]: https://github.com/mfussenegger/nvim-jdtls
 [4]: https://github.com/nvim-telescope/telescope-dap.nvim
+[5]: https://github.com/scalameta/nvim-metals
