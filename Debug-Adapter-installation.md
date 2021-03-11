@@ -12,6 +12,7 @@
 - [Dart](#Dart)
 - [Haskell](#Haskell)
 - [Javascript/Node](#Javascript)
+- [Scala](#Scala)
 
 ---
 
@@ -455,6 +456,11 @@ dap.configurations.javascript = {
 Using [vscode-js-debug](https://github.com/microsoft/vscode-js-debug) instead
 of [node-debug2][3] is not supported because it requires undocumented
 debug-adapter-protocol extensions.
+
+
+## Scala
+
+Possible via [nvim-metals](https://github.com/scalameta/nvim-metals)
 
 
 [1]: https://github.com/mfussenegger/nvim-dap-python
