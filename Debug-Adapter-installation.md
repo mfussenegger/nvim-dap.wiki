@@ -88,7 +88,7 @@ For Java there is [java-debug](https://github.com/microsoft/java-debug) which is
 
 ## C/C++/Rust (via [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools))
 
-I recommend using llvm-vscode (see next section) which does not require you to download a vscode extension.
+I recommend using lldb-vscode (see next section) which does not require you to download a vscode extension.
 
 Install [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools). You can do this by downloading the [VS Code extension](https://github.com/microsoft/vscode-cpptools/releases) and unpack it somewhere. Lazy people can install their debug adapters by using [vimspector](https://github.com/puremourning/vimspector):
 
