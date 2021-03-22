@@ -4,7 +4,6 @@ This page is for various configuration snippets that might be useful.
 
 
 
-
 ## Map `K` to hover while session is active.
 
 
@@ -12,7 +11,7 @@ This page is for various configuration snippets that might be useful.
 local dap = require('dap')
 local api = vim.api
 local keymap_restore = {}
-dap.custom_event_handlers['event_initialized']['me'] = function()
+dap.listeners.after['event_initialized']['me'] = function()
   for _, buf in pairs(api.nvim_list_bufs()) do
     local keymaps = api.nvim_buf_get_keymap(buf, 'n')
     for _, keymap in pairs(keymaps) do
@@ -26,7 +25,7 @@ dap.custom_event_handlers['event_initialized']['me'] = function()
     'n', 'K', '<Cmd>lua require("dap.ui.variables").hover()<CR>', { silent = true })
 end
 
-dap.custom_event_handlers['event_terminated']['me'] = function()
+dap.listeners.after['event_terminated']['me'] = function()
   for _, keymap in pairs(keymap_restore) do
     api.nvim_buf_set_keymap(
       keymap.buffer,
