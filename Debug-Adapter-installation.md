@@ -13,6 +13,7 @@
 - [Haskell](#Haskell)
 - [Javascript/Node](#Javascript)
 - [Scala](#Scala)
+- [Neovim Lua](#neovim-lua)
 
 ---
 
@@ -463,6 +464,12 @@ debug-adapter-protocol extensions.
 Possible via [nvim-metals](https://github.com/scalameta/nvim-metals)
 
 
+## Neovim Lua
+
+Possible via [lua-debug.nvim][4]
+
+
 [1]: https://github.com/mfussenegger/nvim-dap-python
 [2]: https://github.com/phoityne/haskell-debug-adapter
 [3]: https://github.com/microsoft/vscode-node-debug2
+[4]: https://github.com/jbyuki/lua-debug.nvim
