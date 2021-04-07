@@ -1,4 +1,4 @@
-## Known Extensions
+## Known Extensions or integrations
 
 - [nvim-dap-virtual-text][1] - Inlines the values for variables as virtual text
   using treesitter.
@@ -6,6 +6,8 @@
 - [nvim-jdtls][3] - Extensions for the built-in language server client in Neovim for eclipse.jdt.ls that also provides debugging support for Java via nvim-dap.
 - [telescope-dap.nvim][4] - Integration for nvim-dap with telescope.nvim
 - [nvim-metals][5] - Scala/Metals plugin for the Neovim built-in LSP client. Integrates with nvim-dap to provide debug functionality.
+- [vim-ulttest][6] - Test runner building upon vim-test with nvim-dap support.
+- [nvim-dap-ui][7] - Experimental UI for nvim-dap
 
 
 
@@ -14,3 +16,5 @@
 [3]: https://github.com/mfussenegger/nvim-jdtls
 [4]: https://github.com/nvim-telescope/telescope-dap.nvim
 [5]: https://github.com/scalameta/nvim-metals
+[6]: https://github.com/rcarriga/vim-ultest
+[7]: https://github.com/rcarriga/nvim-dap-ui
