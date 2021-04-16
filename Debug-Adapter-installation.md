@@ -303,15 +303,16 @@ Install delve:
         print("Delve exited with exit code: " .. code)
       end
     )
-     ----should we wait for delve to start???
-    --vim.defer_fn(
-    --function()
-      --dap.repl.open()
-      --callback({type = "server", host = "127.0.0.1", port = port})
-    --end,
-    --100)
+    -- Wait 100ms for delve to start
+    vim.defer_fn(
+      function()
+        --dap.repl.open()
+        callback({type = "server", host = "127.0.0.1", port = port})
+      end,
+      100)
 
-      callback({type = "server", host = "127.0.0.1", port = port})
+
+    --callback({type = "server", host = "127.0.0.1", port = port})
   end
   -- https://github.com/go-delve/delve/blob/master/Documentation/usage/dlv_dap.md
   dap.configurations.go = {
