@@ -12,6 +12,7 @@
 - [Dart](#Dart)
 - [Haskell](#Haskell)
 - [Javascript/Node](#Javascript)
+- [PHP](#PHP)
 - [Scala](#Scala)
 - [Neovim Lua](#neovim-lua)
 
@@ -457,6 +458,35 @@ Using [vscode-js-debug](https://github.com/microsoft/vscode-js-debug) instead
 of [node-debug2][3] is not supported because it requires undocumented
 debug-adapter-protocol extensions.
 
+## PHP
+
+Install [vscode-php-debug](https://github.com/xdebug/vscode-php-debug):
+ - `git clone https://github.com/xdebug/vscode-php-debug.git`
+ - `cd vscode-php-debug`
+ - `npm install && npm build`
+
+If you have not configured Xdebug, read **Installation** at
+[vscode-php-debug](https://github.com/xdebug/vscode-php-debug#installation).
+ 
+Add the adapter configuration:
+```lua
+dap.adapters.php = {
+  type = 'executable',
+  command = 'node',
+  args = { '/path/to/vscode-php-debug/out/phpDebug.js' }
+}
+
+dap.configurations.php = {
+  {
+    type = 'php',
+    request = 'launch',
+    name = 'Listen for Xdebug',
+    port = 9000
+  }
+}
+```
+Supported configuration options for PHP can be found under *Supported launch.json settings* at the
+[vscode-php-debug](https://github.com/xdebug/vscode-php-debug#supported-launchjson-settings) repo.
 
 ## Scala
 
@@ -472,3 +502,4 @@ Possible via [one-small-step-for-vimkind][4]
 [2]: https://github.com/phoityne/haskell-debug-adapter
 [3]: https://github.com/microsoft/vscode-node-debug2
 [4]: https://github.com/jbyuki/one-small-step-for-vimkind
+
