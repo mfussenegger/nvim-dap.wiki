@@ -15,6 +15,7 @@
 - [PHP](#PHP)
 - [Scala](#Scala)
 - [Neovim Lua](#neovim-lua)
+- [.NET (csharp, etc.)](#Dotnet)
 
 ---
 
@@ -498,6 +499,42 @@ Possible via [nvim-metals](https://github.com/scalameta/nvim-metals)
 ## Neovim Lua
 
 Possible via [one-small-step-for-vimkind][4]
+
+
+## Dotnet
+
+Install [netcoredbg](https://github.com/Samsung/netcoredbg), either via:
+
+ - Your package manager
+ - Downloading it from the release page and extracting it to a folder
+ - Building from source by following the instructions in the netcoredbg repo.
+
+
+Add the adapter configuration:
+
+```lua
+
+dap.adapters.netcoredbg = {
+  type = 'executable',
+  command = '/path/to/dotnet/netcoredbg/netcoredbg',
+  args = {'--interpreter=vscode'}
+}
+```
+
+Add a configuration:
+
+```lua
+dap.configurations.cs = {
+  {
+    type = "netcoredbg",
+    name = "launch - netcoredbg",
+    request = "launch",
+    program = function()
+        return vim.fn.input('Path to dll', vim.fn.getcwd() .. '/bin/Debug/', 'file')
+    end,
+  },
+}
+```
 
 
 [1]: https://github.com/mfussenegger/nvim-dap-python
