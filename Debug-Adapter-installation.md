@@ -466,7 +466,7 @@ debug-adapter-protocol extensions.
 Install [vscode-php-debug](https://github.com/xdebug/vscode-php-debug):
  - `git clone https://github.com/xdebug/vscode-php-debug.git`
  - `cd vscode-php-debug`
- - `npm install && npm build`
+ - `npm install && npm run build`
 
 If you have not configured Xdebug, read **Installation** at
 [vscode-php-debug](https://github.com/xdebug/vscode-php-debug#installation).
