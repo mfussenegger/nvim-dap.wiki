@@ -191,24 +191,23 @@ Within the `last_gdb_config` block further above.
 ## C/C++/Rust (via lldb-vscode)
 
 Modern LLVM installations come with a binary called `lldb-vscode` (or `lldb-vscode-11`).
-Use the same function as with `vscode-cpptools` and the following adapter configuration:
-```lua
-    dap.adapters.cpp = {
-      type = 'executable',
-      attach = {
-        pidProperty = "pid",
-        pidSelect = "ask"
-      },
-      command = 'lldb-vscode', -- my binary was called 'lldb-vscode-11'
-      env = {
-        LLDB_LAUNCH_FLAG_LAUNCH_IN_TTY = "YES"
-      },
-      name = "lldb"
-    }
-```
-An installation of vscode-cpptools is not necessary. Find more configuration options here: https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode#configurations
 
-**TODO**: How to integrate https://github.com/rust-lang/rust/blob/master/src/etc/rust-lldb ? Seems not to work via `initCommands`
+Use the same function as with `vscode-cpptools` and the following adapter configuration:
+
+```lua
+local dap = require('dap')
+dap.adapters.cpp = {
+  type = 'executable',
+  command = '/usr/bin/lldb-vscode', -- adjust as needed
+  name = "lldb"
+}
+```
+
+An installation of vscode-cpptools is not necessary. You can find more configurations options here:
+
+- https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode#configurations
+- https://github.com/llvm/llvm-project/blob/release/11.x/lldb/tools/lldb-vscode/package.json
+
 
 ## Mockdebug
 
