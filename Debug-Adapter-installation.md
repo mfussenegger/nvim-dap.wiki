@@ -170,10 +170,63 @@ Now you should be able to debug a Rust or C/C++ binary (compiled with `-g` flag!
 The first time you run it, the debug adapter will complain about a missing file `nvim-dap.something`. Just create this file. It is already there but has the name `cppdbg.something`.
 
 
+## C/C++/Rust (via lldb-vscode)
+
+Modern LLVM installations come with a binary called `lldb-vscode` (or `lldb-vscode-11`).
+
+Adapter:
+
+```lua
+local dap = require('dap')
+dap.adapters.lldb = {
+  type = 'executable',
+  command = '/usr/bin/lldb-vscode', -- adjust as needed
+  name = "lldb"
+}
+```
+
+
+Configurations:
+
+```lua
+local dap = require('dap')
+dap.configurations.cpp = {
+  {
+    name = "Launch",
+    type = "lldb",
+    request = "launch",
+    program = function()
+      return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
+    end,
+    cwd = '${workspaceFolder}',
+    stopOnEntry = false,
+    args = {},
+    runInTerminal = true,
+  },
+}
+
+
+-- If you want to use this for rust and c, add something like this:
+
+dap.configurations.c = dap.configurations.cpp
+dap.configurations.rust = dap.configurations.cpp
+```
+
+If you want to be able to attach to running processes, add another configuration entry like described here:
+
+- https://github.com/mfussenegger/nvim-dap/wiki/Cookbook#pick-a-process
+
+
+You can find more configurations options here:
+
+- https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode#configurations
+- https://github.com/llvm/llvm-project/blob/release/11.x/lldb/tools/lldb-vscode/package.json
+
+
 ### Environment variables
 
 
-`lldb-vscode` by default doesn't inherit the environment variables from the parent. If you want to inherit them, use something like this:
+`lldb-vscode` by default doesn't inherit the environment variables from the parent. If you want to inherit them, add the `env` property definition below to your `configurations` entries.
 
 ```lua
   env = function()
@@ -184,29 +237,6 @@ The first time you run it, the debug adapter will complain about a missing file 
     return variables
   end,
 ```
-
-Within the `last_gdb_config` block further above.
-
-
-## C/C++/Rust (via lldb-vscode)
-
-Modern LLVM installations come with a binary called `lldb-vscode` (or `lldb-vscode-11`).
-
-Use the same function as with `vscode-cpptools` and the following adapter configuration:
-
-```lua
-local dap = require('dap')
-dap.adapters.cpp = {
-  type = 'executable',
-  command = '/usr/bin/lldb-vscode', -- adjust as needed
-  name = "lldb"
-}
-```
-
-An installation of vscode-cpptools is not necessary. You can find more configurations options here:
-
-- https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode#configurations
-- https://github.com/llvm/llvm-project/blob/release/11.x/lldb/tools/lldb-vscode/package.json
 
 
 ## Mockdebug
