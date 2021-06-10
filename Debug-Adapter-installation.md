@@ -352,22 +352,14 @@ Install delve:
       name = "Debug",
       request = "launch",
       program = "${file}"
-    }
-  }
-dap.configurations.go = {
-	{
-		type = "go",
-		name = "Debug",
-		request = "launch",
-		program = "${file}"
-	},
-	{
-		type = "go",
-		name = "Debug test", -- configuration for debugging test files
-		request = "launch",
-		mode = "test",
-		program = "${file}"
-	},
+    },
+    {
+      type = "go",
+      name = "Debug test", -- configuration for debugging test files
+      request = "launch",
+      mode = "test",
+      program = "${file}"
+    },
 }
 ```
 
