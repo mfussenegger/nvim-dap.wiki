@@ -354,6 +354,21 @@ Install delve:
       program = "${file}"
     }
   }
+dap.configurations.go = {
+	{
+		type = "go",
+		name = "Debug",
+		request = "launch",
+		program = "${file}"
+	},
+	{
+		type = "go",
+		name = "Debug test", -- configuration for debugging test files
+		request = "launch",
+		mode = "test",
+		program = "${file}"
+	},
+}
 ```
 
 You may also start up delve manually (delete the spawn command in above config
