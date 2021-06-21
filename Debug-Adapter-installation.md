@@ -225,7 +225,23 @@ You can find more configurations options here:
     return variables
   end,
 ```
+### Building lldb-vscode
+Adapted from [build instructions for clangd](https://github.com/llvm/llvm-project/blob/d480f968ad8b56d3ee4a6b6df5532d485b0ad01e/clang-tools-extra/clangd/README.md)
 
+For a minimal setup on building lldb-vscode:
+- Clone the LLVM repo to `$LLVM_ROOT`.
+- Create a build directory, for example at `$LLVM_ROOT/build`.
+- Inside the build directory run: `cmake $LLVM_ROOT/llvm/
+  -DCMAKE_BUILD_TYPE=Release -DLLVM_ENABLE_PROJECTS="lldb" -G Ninja`.
+  - We suggest building in `Release` mode as building DEBUG binaries requires
+    considerably more resources. You can check
+    [Building LLVM with CMake documentation](https://llvm.org/docs/CMake.html)
+    for more details about cmake flags.
+
+- Afterwards you can build lldb-vscode with `cmake --build $LLVM_ROOT/build --target
+  lldb-vscode`.
+- same for lldb-server `cmake --build $LLVM_ROOT/build --target
+  lldb-server`.
 
 ## Mockdebug
 
