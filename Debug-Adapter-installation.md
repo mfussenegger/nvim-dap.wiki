@@ -16,7 +16,7 @@
 - [PHP](#PHP)
 - [Scala](#Scala)
 - [Neovim Lua](#neovim-lua)
-- [.NET (csharp, etc.)](#Dotnet)
+- [.NET (csharp, fsharp)](#Dotnet)
 
 ---
 
