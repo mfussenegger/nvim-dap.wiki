@@ -87,7 +87,7 @@ dap.configurations.python = {
 
 ## Java
 
-Possible via [nvim-jdtls](https://github.com/mfussenegger/nvim-jdtls) which provides integration with nvim-dap and adds functionality to debug test cases and discover main classes.
+Possible via [nvim-jdtls](https://github.com/mfussenegger/nvim-jdtls) which provides integration with nvim-dap and adds functionality to debug test cases and discover main classes. If you use `nvim-jdtls` you can stop reading and refer to its documentation.
 
 Using any other language server client works as well, as long as you use [eclipse.jdt.ls](https://github.com/eclipse/eclipse.jdt.ls) as language server and install the debug extension [java-debug](https://github.com/microsoft/java-debug).
 
