@@ -424,6 +424,14 @@ Install delve:
       mode = "test",
       program = "${file}"
     },
+    -- works with go.mod packages and sub packages 
+    {
+      type = "go",
+      name = "Debug test (go.mod)",
+      request = "launch",
+      mode = "test",
+      program = "./${relativeFileDirname}"
+    } 
 }
 ```
 
