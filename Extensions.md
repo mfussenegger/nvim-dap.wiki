@@ -1,13 +1,18 @@
-## Known Extensions or integrations
+## UI Extensions
 
-- [nvim-dap-virtual-text][1] - Inlines the values for variables as virtual text
-  using treesitter.
+- [nvim-dap-ui][7] - Experimental UI for nvim-dap
+- [nvim-dap-virtual-text][1] - Inlines the values for variables as virtual text using treesitter.
+- [telescope-dap.nvim][4] - Integration for nvim-dap with telescope.nvim
+
+## Language specific extensions
+
 - [nvim-dap-python][2] - An extension for nvim-dap providing default configurations for python and methods to debug individual test methods or classes.
 - [nvim-jdtls][3] - Extensions for the built-in language server client in Neovim for eclipse.jdt.ls that also provides debugging support for Java via nvim-dap.
-- [telescope-dap.nvim][4] - Integration for nvim-dap with telescope.nvim
 - [nvim-metals][5] - Scala/Metals plugin for the Neovim built-in LSP client. Integrates with nvim-dap to provide debug functionality.
+
+## Polyglot language extensions
+
 - [vim-ulttest][6] - Test runner building upon vim-test with nvim-dap support.
-- [nvim-dap-ui][7] - Experimental UI for nvim-dap
 
 
 
