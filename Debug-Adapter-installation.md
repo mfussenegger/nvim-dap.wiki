@@ -151,60 +151,7 @@ dap.configurations.java = {
 
 ## C/C++/Rust (via [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools))
 
-I recommend using lldb-vscode (see next section) which does not require you to download a vscode extension.
-
-
-Install [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools):
-
-- Download the [VS Code extension](https://github.com/microsoft/vscode-cpptools/releases).
-- Unpack it. `.vsix` is a zip file and you can use `unzip` to extract the contents.
-- Ensure `extension/debugAdapters/OpenDebugAD7` and the `extension/debugAdapters/mono.<system-<platform>` files are executable
-- Copy `extension/cppdbg.ad7Engine.json` to `extension/debugAdapters/bin/nvim-dap.ad7Engine.json`
-
-
-As an alternative, lazy people can install their debug adapters by using [vimspector](https://github.com/puremourning/vimspector):
-
-
-```vim
-    Plug 'puremourning/vimspector', { 'do': 'python3 install_gadget.py --enable-c'}
-``` 
-
-
-Setup the debug adapter (adapt `command` if you are not using vimspector`):
-
-```lua
-local dap = require 'dap'
-dap.adapters.cpptools = {
-  type = 'executable',
-  command = '/absolute/path/to/vscode-cpptools/debugAdapters/OpenDebugAD7'
-}
-```
-
-Add a configuration entry:
-
-```lua
-local dap = require 'dap'
-dap.configurations.cpp = {
-  {
-    name = "Launch",
-    type = "cpptools",
-    request = "launch",
-    program = function()
-      return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
-    end,
-    cwd = '${workspaceFolder}',
-    stopOnEntry = true,
-  },
-}
-```
-
-If you want to use this debug adapter for other languages, you can re-use the configurations:
-
-```lua
-dap.configurations.c = dap.configurations.cpp
-```
-
-Now you should be able to debug a Rust or C/C++ binary (compiled with `-g` flag!)
+Moved to [C/C++/Rust (cpptools)](https://github.com/mfussenegger/nvim-dap/wiki/C-C---Rust-(gdb-via--vscode-cpptools))
 
 
 ## C/C++/Rust (via lldb-vscode)
