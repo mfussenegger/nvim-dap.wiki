@@ -2,3 +2,4 @@
 - [Extensions](https://github.com/mfussenegger/nvim-dap/wiki/Extensions)
 - [Cookbook](https://github.com/mfussenegger/nvim-dap/wiki/Cookbook)
 - [Local and Remote Debugging with Docker](https://github.com/mfussenegger/nvim-dap/wiki/Local-and-Remote-Debugging-with-Docker)
+- [Troubleshooting](https://github.com/mfussenegger/nvim-dap/wiki/Troubleshooting)
