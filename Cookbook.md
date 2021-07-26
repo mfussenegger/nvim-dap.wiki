@@ -6,41 +6,10 @@ This page is for various configuration snippets that might be useful.
 ## Pick a process
 
 Some debug adapters support attaching to a running process. If you want to have
-a "pick pid" dialog, you can use a function like this:
+a "pick pid" dialog, you can use the `pick_process` utils function in your
+configuration. For example, in a configuration using the ``lldb-vscode`` debug
+adapter, it can be used like this:
 
-
-```lua
-local function pick_process()
-  local output = vim.fn.system({'ps', 'a'})
-  local lines = vim.split(output, '\n')
-  local procs = {}
-  for _, line in pairs(lines) do
-    -- output format
-    --    " 107021 pts/4    Ss     0:00 /bin/zsh <args>"
-    local parts = vim.fn.split(vim.fn.trim(line), ' \\+')
-    local pid = parts[1]
-    local name = table.concat({unpack(parts, 5)}, ' ')
-    if pid and pid ~= 'PID' then
-      pid = tonumber(pid)
-      if pid ~= vim.fn.getpid() then
-        table.insert(procs, { pid = tonumber(pid), name = name })
-      end
-    end
-  end
-  local choices = {'Select process'}
-  for i, proc in ipairs(procs) do
-    table.insert(choices, string.format("%d: pid=%d name=%s", i, proc.pid, proc.name))
-  end
-  local choice = vim.fn.inputlist(choices)
-  if choice < 1 or choice > #procs then
-    return nil
-  end
-  return procs[choice].pid
-end
-```
-
-You can integrate this in your `configuration` (See `:help dap-configuration`), for
-example, for the `lldb-vscode` debug adapter, you use it like this:
 
 ```lua
 dap.configurations.cpp = {
@@ -50,13 +19,13 @@ dap.configurations.cpp = {
       name = "Attach to process",
       type = 'cpp',  -- Adjust this to match your adapter name (`dap.adapters.<name>`)
       request = 'attach',
-      pid = pick_process,
+      pid = require('dap.utils').pick_process,
       args = {},
     },
 }
 ```
 
-This is assuming that the `pick_process` function definition is in the same file.
+See `:help dap-configuration` for more information about nvim-dap configuration.
 
 
 
