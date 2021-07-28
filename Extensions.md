@@ -10,6 +10,7 @@
 - [nvim-jdtls][3] - Extensions for the built-in language server client in Neovim for eclipse.jdt.ls that also provides debugging support for Java via nvim-dap.
 - [nvim-metals][5] - Scala/Metals plugin for the Neovim built-in LSP client. Integrates with nvim-dap to provide debug functionality.
 - [jester][jester] - A Neovim plugin to easily run and debug Jest tests
+- [rust-tools.nvim][rust-tools] - Tools for better development in rust using neovim
 
 ## Polyglot language extensions
 
@@ -25,3 +26,4 @@
 [6]: https://github.com/rcarriga/vim-ultest
 [7]: https://github.com/rcarriga/nvim-dap-ui
 [jester]: https://github.com/David-Kunz/jester
+[rust-tools]: https://github.com/simrat39/rust-tools.nvim
