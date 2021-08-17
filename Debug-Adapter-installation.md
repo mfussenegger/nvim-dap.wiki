@@ -294,6 +294,7 @@ Add the adapter and configuration:
 - Install [vscode-go](https://github.com/golang/vscode-go)
   - `git clone https://github.com/golang/vscode-go`
   - `cd vscode-go`
+  - `npm install`
   - `npm run compile`
 
 - Add the adapter and configuration:
