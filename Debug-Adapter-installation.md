@@ -13,6 +13,7 @@
 - [Haskell](#Haskell)
 - [Javascript/Node](#Javascript)
 - [Javascript/Chrome](#Javascript-chrome)
+- [Javascript/Firefox](#Javascript-firefox)
 - [PHP](#PHP)
 - [Scala](#Scala)
 - [Neovim Lua](#neovim-lua)
@@ -582,6 +583,39 @@ dap.configurations.typescriptreact = { -- change to typescript if needed
 
 note: chrome has to be started with a remote debugging port
 ```google-chrome-stable --remote-debugging-port=9222```
+
+## Javascript Firefox
+
+- build vscode-firefox-debug
+  - git clone https://github.com/firefox-devtools/vscode-firefox-debug.git
+  - cd vscode-firefox-debug
+  - npm install
+  - npm run build
+
+`adapter.bundle.js` depends on other files from the dist folder. If you want to change the output files' location, make sure you copy the whole dist folder - **DO NOT** try to copy adapter.bundle.js **on its own** to some other folder.
+
+- add the adapter cfg:
+
+```lua
+dap.adapters.firefox = {
+  type = 'executable',
+  command = 'node',
+  args = {os.getenv('HOME') .. '/path/to/vscode-firefox-debug/dist/adapter.bundle.js'},
+}
+
+dap.configurations.typescript = {
+  name = 'Debug with Firefox',
+  type = 'firefox',
+  request = 'launch',
+  reAttach = true,
+  url = 'http://localhost:3000',
+  webRoot = '${workspaceFolder}',
+  firefoxExecutable = '/usr/bin/firefox'
+}
+```
+
+Keep in mind that before you start a debugging session from `nvim-dap`, Firefox needs to be already started with the debugger server enabled. 
+
 
 ## PHP
 
