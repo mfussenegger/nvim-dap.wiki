@@ -614,9 +614,6 @@ dap.configurations.typescript = {
 }
 ```
 
-Keep in mind that before you start a debugging session from `nvim-dap`, Firefox needs to be already started with the debugger server enabled. 
-
-
 ## PHP
 
 Install [vscode-php-debug](https://github.com/xdebug/vscode-php-debug):
