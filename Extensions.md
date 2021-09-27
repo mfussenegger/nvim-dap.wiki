@@ -7,6 +7,7 @@
 ## Language specific extensions
 
 - [nvim-dap-python][2] - An extension for nvim-dap providing default configurations for python and methods to debug individual test methods or classes.
+- [nvim-dap-go][8] - Allows debugging individual Go tests and provides default configurations for launching delve automatically.
 - [nvim-jdtls][3] - Extensions for the built-in language server client in Neovim for eclipse.jdt.ls that also provides debugging support for Java via nvim-dap.
 - [nvim-metals][5] - Scala/Metals plugin for the Neovim built-in LSP client. Integrates with nvim-dap to provide debug functionality.
 - [jester][jester] - A Neovim plugin to easily run and debug Jest tests
@@ -17,7 +18,6 @@
 - [vim-ulttest][6] - Test runner building upon vim-test with nvim-dap support.
 
 
-
 [1]: https://github.com/theHamsta/nvim-dap-virtual-text
 [2]: https://github.com/mfussenegger/nvim-dap-python
 [3]: https://github.com/mfussenegger/nvim-jdtls
@@ -25,5 +25,6 @@
 [5]: https://github.com/scalameta/nvim-metals
 [6]: https://github.com/rcarriga/vim-ultest
 [7]: https://github.com/rcarriga/nvim-dap-ui
+[8]: https://github.com/leoluz/nvim-dap-go
 [jester]: https://github.com/David-Kunz/jester
 [rust-tools]: https://github.com/simrat39/rust-tools.nvim
