@@ -329,6 +329,9 @@ Install delve:
 - `go get -u github.com/go-delve/delve/cmd/dlv`
 - or via package manager. For example `pacman -S delve`
 
+Once delve is installed you can use [nvim-dap-go](https://github.com/leoluz/nvim-dap-go) (a nvim-dap extension) to automatically configure `delve` running in dap mode. The extension also allows debugging individual Go tests.
+
+If you prefer to provide your own configuration, you will need to setup the `dap.adapters.go` and the `dap.configurations.go` like:
 
 ```lua
 
