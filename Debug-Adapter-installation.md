@@ -3,6 +3,7 @@
 
 - [C/C++/Rust (via lldb-vscode)](#ccrust-via-lldb-vscode)
 - [C/C++/Rust (via vscode-cpptools)](#ccrust-via-vscode-cpptools)
+- [C/C++/Rust (via codelldb)](#ccrust-via-codelldb)
 - [Go](#Go)
 - [Go (using delve directly)](#go-using-delve-directly)
 - [Java](#Java)
@@ -154,6 +155,9 @@ dap.configurations.java = {
 
 Moved to [C/C++/Rust (cpptools)](https://github.com/mfussenegger/nvim-dap/wiki/C-C---Rust-(gdb-via--vscode-cpptools))
 
+## C/C++/Rust (via [codelldb](https://github.com/vadimcn/vscode-lldb))
+
+See [C/C++/Rust (codelldb)](https://github.com/mfussenegger/nvim-dap/wiki/C-C---Rust-(gdb-via--codelldb))
 
 ## C/C++/Rust (via lldb-vscode)
 
