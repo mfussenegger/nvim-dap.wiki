@@ -157,7 +157,7 @@ Moved to [C/C++/Rust (cpptools)](https://github.com/mfussenegger/nvim-dap/wiki/C
 
 ## C/C++/Rust (via [codelldb](https://github.com/vadimcn/vscode-lldb))
 
-See [C/C++/Rust (codelldb)](https://github.com/mfussenegger/nvim-dap/wiki/C-C---Rust-(gdb-via--codelldb))
+See [C/C++/Rust (codelldb)](https://github.com/mfussenegger/nvim-dap/wiki/C-C---Rust-(via--codelldb))
 
 ## C/C++/Rust (via lldb-vscode)
 
