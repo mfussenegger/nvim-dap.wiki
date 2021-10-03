@@ -13,7 +13,25 @@ Install [codelldb](https://github.com/vadimcn/vscode-lldb):
 
 ## Adapter definition
 
+The `codelldb` binary starts the debug process as a server type.
+Therefore you need to configure `nvim-dap` to attach to it.
 
+`nvim-dap` does not automatically start the server upon calling `require'dap'.continue()`.
+
+You have multiple options here:
+* Start the server externally (e.g. upon entering a file of certain type, per keymap or some other way) and attach to it via a specified port.
+```bash
+./codelldb --port your_port 
+```
+```lua
+local dap = require('dap')
+dap.adapters.codelldb = function(callback, config)
+-- specify in your configuration host = your_host , port = your_port
+    callback({ type = "server", host = config.host, port = config.port })
+end
+```
+
+* Use the adapter definition below, which spawns the server on every debug request, parses the used port from it and attaches to it.
 ```lua
 local dap = require('dap')
 dap.adapters.codelldb = function(on_adapter)
@@ -66,6 +84,8 @@ dap.adapters.codelldb = function(on_adapter)
   end)
 end
 ```
+
+Have a look at this [issue](https://github.com/mfussenegger/nvim-dap/issues/307) for more information.
 
 ## Configuration
 
