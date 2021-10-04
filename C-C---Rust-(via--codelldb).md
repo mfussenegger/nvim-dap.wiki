@@ -84,8 +84,12 @@ dap.adapters.codelldb = function(on_adapter)
   end)
 end
 ```
+* **Rust-Tools only** If you are using this adapter for debugging Rust and are using the [rust-tools](https://github.com/simrat39/rust-tools.nvim) extension, there is a helper function defined for setting up `CodeLLDB`. 
+This helper function works the same way as the function defined in the point above.
+Set it up as defined [here](https://github.com/simrat39/rust-tools.nvim#a-better-debugging-experience).
 
-Have a look at this [issue](https://github.com/mfussenegger/nvim-dap/issues/307) for more information.
+
+Have a look at this [issue](https://github.com/mfussenegger/nvim-dap/issues/307) for more information on `CodeLLDB` definition.
 
 ## Configuration
 
