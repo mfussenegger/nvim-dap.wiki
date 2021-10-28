@@ -19,6 +19,7 @@
 - [Scala](#Scala)
 - [Neovim Lua](#neovim-lua)
 - [.NET (csharp, fsharp)](#Dotnet)
+- [Elixir](#Elixir)
 
 ---
 
@@ -692,6 +693,42 @@ dap.configurations.cs = {
     program = function()
         return vim.fn.input('Path to dll', vim.fn.getcwd() .. '/bin/Debug/', 'file')
     end,
+  },
+}
+```
+
+
+## Elixir
+
+Install [elixir-ls](https://github.com/elixir-lsp/elixir-ls#building-and-running).
+
+Add the adapter configuration:
+
+```lua
+
+dap.adapters.mix_task = {
+  type = 'executable',
+  command = '/path/to/elixir-ls/debugger.sh', -- debugger.bat for windows
+  args = {}
+}
+```
+
+Add a configuration ([see configuration options](https://github.com/elixir-lsp/elixir-ls#debugger-support)):
+
+```lua
+dap.configurations.elixir = {
+  {
+    type = "mix_task",
+    name = "mix test",
+    task = 'test',
+    taskArgs = {"--trace"},
+    request = "launch",
+    startApps = true, -- for Phoenix projects
+    projectDir = "${workspaceFolder}",
+    requireFiles = {
+      "test/**/test_helper.exs",
+      "test/**/*_test.exs"
+    }
   },
 }
 ```
