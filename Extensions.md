@@ -12,6 +12,7 @@
 - [nvim-metals][5] - Scala/Metals plugin for the Neovim built-in LSP client. Integrates with nvim-dap to provide debug functionality.
 - [jester][jester] - A Neovim plugin to easily run and debug Jest tests
 - [rust-tools.nvim][rust-tools] - Tools for better development in rust using neovim
+- [nvim-dap-ruby][dap-ruby] - An extension providing adapter definition and configurations for [debug.rb][debug.rb]
 
 ## Polyglot language extensions
 
@@ -29,3 +30,5 @@
 [9]: https://github.com/go-delve/delve
 [jester]: https://github.com/David-Kunz/jester
 [rust-tools]: https://github.com/simrat39/rust-tools.nvim
+[dap-ruby]: https://github.com/suketa/nvim-dap-ruby
+[debug.rb]: https://github.com/ruby/debug
