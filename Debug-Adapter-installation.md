@@ -529,6 +529,7 @@ dap.adapters.node2 = {
 }
 dap.configurations.javascript = {
   {
+    name = 'Launch',
     type = 'node2',
     request = 'launch',
     program = '${file}',
