@@ -522,6 +522,7 @@ dap.configurations.haskell = {
 
 
 ```lua
+local dap = require('dap')
 dap.adapters.node2 = {
   type = 'executable',
   command = 'node',
@@ -614,6 +615,7 @@ note: chrome has to be started with a remote debugging port
 - add the adapter cfg:
 
 ```lua
+local dap = require('dap')
 dap.adapters.firefox = {
   type = 'executable',
   command = 'node',
