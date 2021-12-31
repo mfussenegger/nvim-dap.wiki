@@ -60,6 +60,23 @@ dap.configurations.cpp = {
 }
 ```
 
+### Enable pretty-printing
+
+Some versions of GDB ship with [pretty-printing](https://sourceware.org/gdb/current/onlinedocs/gdb/Pretty_002dPrinter-Introduction.html#Pretty_002dPrinter-Introduction) support, which eases the debugging of strings and STL containers. To enable such feature with nvim-dap, include the following setting in **each configuration**:
+
+```
+setupCommands = {  
+  { 
+     text = '-enable-pretty-printing',
+     description =  'enable pretty printing',
+     ignoreFailures = false 
+  },
+},
+
+```
+
+### Re-using configuration
+
 If you want to use this debug adapter for other languages, you can re-use the configurations:
 
 
