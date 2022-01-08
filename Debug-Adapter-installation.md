@@ -86,6 +86,13 @@ dap.configurations.python = {
   },
 }
 ```
+You refer to the virtualenv environment variable with
+```shell
+local venv = os.getenv("VIRTUAL_ENV")
+command = vim.fn.getcwd() .. string.format("%s/bin/python",venv) 
+```
+
+
 
 
 ## Java
