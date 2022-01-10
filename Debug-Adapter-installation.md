@@ -235,7 +235,7 @@ Add the adapter and configuration:
 ## Go
 
 - Install [delve](https://github.com/go-delve/delve/tree/master/Documentation/installation)
-  - `go get github.com/go-delve/delve/cmd/dlv`
+  - `go install github.com/go-delve/delve/cmd/dlv@latest`
   - or via package manager (`pacman -S delve`)
 - Install [vscode-go](https://github.com/golang/vscode-go)
   - `git clone https://github.com/golang/vscode-go`
@@ -271,7 +271,7 @@ Newer version of delve experimentally implement the DAP directly so that it can 
 
 Install delve:
 
-- `go get -u github.com/go-delve/delve/cmd/dlv`
+- `go install github.com/go-delve/delve/cmd/dlv@latest`
 - or via package manager. For example `pacman -S delve`
 
 Once delve is installed you can use [nvim-dap-go](https://github.com/leoluz/nvim-dap-go) (a nvim-dap extension) to automatically configure `delve` running in dap mode. The extension also allows debugging individual Go tests.
