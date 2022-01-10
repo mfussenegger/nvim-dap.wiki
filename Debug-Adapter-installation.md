@@ -6,7 +6,7 @@
 - [C/C++/Rust (via codelldb)](#ccrust-via-codelldb)
 - [Go](#Go)
 - [Go (using delve directly)](#go-using-delve-directly)
-- [Java](#Java)
+- [Java](https://github.com/mfussenegger/nvim-dap/wiki/Java)
 - [Mockdebug](#Mockdebug)
 - [Python](#Python)
 - [Ruby](#Ruby)
@@ -91,73 +91,6 @@ You can refer to the virtualenv environment variable with
 local venv = os.getenv("VIRTUAL_ENV")
 command = vim.fn.getcwd() .. string.format("%s/bin/python",venv) 
 ```
-
-
-
-
-## Java
-
-Possible via [nvim-jdtls](https://github.com/mfussenegger/nvim-jdtls) which provides integration with nvim-dap and adds functionality to debug test cases and discover main classes. If you use `nvim-jdtls` you can stop reading and refer to its documentation.
-
-Using any other language server client works as well, as long as you use [eclipse.jdt.ls](https://github.com/eclipse/eclipse.jdt.ls) as language server and install the debug extension [java-debug](https://github.com/microsoft/java-debug).
-
-If the `java-debug` extension is installed, there will be a new LSP command available that can be used to start the debug adapter: The `vscode.java.startDebugSession` LSP command. Refer to your LSP client documentation to figure out how to invoke custom commands. The server responds with a port number. You'll need to write a custom `dap.adapters.java` function which invokes the LSP command, something like this:
-
-```lua
-local dap = require('dap')
-dap.adapters.java = function(callback)
-  -- here a function needs to trigger the `vscode.java.startDebugSession` LSP command
-  -- The response to the command must be the `port` used below
-  callback({
-    type = 'server';
-    host = '127.0.0.1';
-    port = port;
-  })
-end
-```
-
-
-You may also want to add a configuration to debug remote applications:
-
-
-```lua
-local dap = require('dap')
-dap.configurations.java = {
-  {
-    type = 'java';
-    request = 'attach';
-    name = "Debug (Attach) - Remote";
-    hostName = "127.0.0.1";
-    port = 5005;
-  },
-}
-```
-
-A configuration to launch a main class could look like this:
-
-```lua
-local dap = require('dap')
-dap.configurations.java = {
-     -- You need to extend the classPath to list your dependencies.
-     -- `nvim-jdtls` would automatically add the `classPaths` property if it is missing
-    classPaths = {},
-
-    -- If using multi-module projects, remove otherwise.
-    projectName = "yourProjectName",
-
-    javaExec = "/path/to/your/bin/java",
-    mainClass = "your.package.name.MainClassName",
-
-    -- If using the JDK9+ module system, this needs to be extended
-    -- `nvim-jdtls` would automatically populate this property
-    modulePaths = {},
-    name = "Launch YourClassName",
-    request = "launch",
-    type = "java"
-  },
-}
-```
-
 
 ## C/C++/Rust (via [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools))
 
