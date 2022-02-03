@@ -8,8 +8,7 @@ Install [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools):
 
 - Download the [VS Code extension](https://github.com/microsoft/vscode-cpptools/releases).
 - Unpack it. `.vsix` is a zip file and you can use `unzip` to extract the contents.
-- Ensure `extension/debugAdapters/OpenDebugAD7` and the `extension/debugAdapters/mono.<system-<platform>` files are executable
-- Copy `extension/cppdbg.ad7Engine.json` to `extension/debugAdapters/bin/nvim-dap.ad7Engine.json`
+- Ensure `extension/debugAdapters/bin/OpenDebugAD7` is executable.
 
 
 
@@ -18,8 +17,9 @@ Install [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools):
 ```lua
 local dap = require('dap')
 dap.adapters.cppdbg = {
+  id = 'cppdbg',
   type = 'executable',
-  command = '/absolute/path/to/cpptools/extension/debugAdapters/OpenDebugAD7',
+  command = '/absolute/path/to/cpptools/extension/debugAdapters/bin/OpenDebugAD7',
 }
 ```
 
