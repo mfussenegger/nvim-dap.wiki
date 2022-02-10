@@ -456,7 +456,7 @@ dap.configurations.haskell = {
   - `git clone https://github.com/microsoft/vscode-node-debug2.git`
   - `cd vscode-node-debug2`
   - `npm install`
-  - `gulp build`
+  - `npm run build`
 
 - Add the adapter and configuration:
 
