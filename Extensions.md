@@ -3,6 +3,7 @@
 - [nvim-dap-ui][7] - Experimental UI for nvim-dap
 - [nvim-dap-virtual-text][1] - Inlines the values for variables as virtual text using treesitter.
 - [telescope-dap.nvim][4] - Integration for nvim-dap with telescope.nvim
+- [fzf-lua][fzf-lua] - UI integration for nvim-dap with `fzf`
 
 ## Language specific extensions
 
@@ -32,3 +33,4 @@
 [rust-tools]: https://github.com/simrat39/rust-tools.nvim
 [dap-ruby]: https://github.com/suketa/nvim-dap-ruby
 [debug.rb]: https://github.com/ruby/debug
+[fzf-lua]: https://github.com/ibhagwan/fzf-lua
