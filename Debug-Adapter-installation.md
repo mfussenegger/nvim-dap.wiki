@@ -626,7 +626,7 @@ Add the adapter configuration:
 
 ```lua
 
-dap.adapters.netcoredbg = {
+dap.adapters.coreclr = {
   type = 'executable',
   command = '/path/to/dotnet/netcoredbg/netcoredbg',
   args = {'--interpreter=vscode'}
@@ -638,7 +638,7 @@ Add a configuration:
 ```lua
 dap.configurations.cs = {
   {
-    type = "netcoredbg",
+    type = "coreclr",
     name = "launch - netcoredbg",
     request = "launch",
     program = function()
