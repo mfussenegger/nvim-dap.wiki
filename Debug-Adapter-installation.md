@@ -190,7 +190,7 @@ You can find more configurations options here:
 
 ### LLDB commands
 
-You can execute LLDB debugger commands such as `bt`, `parray` or `register read rax` on the `dap>` command line by prefixing them with "`".
+You can execute LLDB debugger commands such as `bt`, `parray` or `register read rax` on the `dap>` command line by prefixing them with `` ` `` (for example `` `bt ``).
 
 ### Building lldb-vscode
 Adapted from [build instructions for clangd](https://github.com/llvm/llvm-project/blob/d480f968ad8b56d3ee4a6b6df5532d485b0ad01e/clang-tools-extra/clangd/README.md)
