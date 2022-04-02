@@ -75,6 +75,30 @@ setupCommands = {
 
 ```
 
+### gdb commands
+
+You can execute gdb commands in the `dap-repl` if you prefix them with `-exec`.
+
+Some examples:
+
+```
+dap> -exec info registers
+rax            0x7                 7
+rbx            0x0                 0
+rcx            0x7ffff7e80257      140737352565335
+rdx            0x1                 1
+rsi            0x1                 1
+rdi            0x7ffff7f7b570      140737353594224
+rbp            0x7fffffffdb00      0x7fffffffdb00
+rsp            0x7fffffffdaf0      0x7fffffffdaf0
+```
+
+```
+dap> -exec print &x
+$2 = (int *) 0x7fffffffdaf8
+```
+
+
 ### Re-using configuration
 
 If you want to use this debug adapter for other languages, you can re-use the configurations:
