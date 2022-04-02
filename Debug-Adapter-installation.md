@@ -513,7 +513,7 @@ dap.configurations.javascript = {
 
 Using [vscode-js-debug](https://github.com/microsoft/vscode-js-debug) instead
 of [node-debug2][3] is not supported because it requires undocumented
-debug-adapter-protocol extensions.
+debug-adapter-protocol extensions. See https://github.com/microsoft/vscode-js-debug/issues/969
 
 ## Javascript Chrome
 
