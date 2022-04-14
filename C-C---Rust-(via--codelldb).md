@@ -39,7 +39,7 @@ dap.adapters.codelldb = function(on_adapter)
   local stderr = vim.loop.new_pipe(false)
 
   -- CHANGE THIS!
-  local cmd = '/absolute/path/to/codelldb/extension/adapter/codelldb'
+  local cmd = '/absolute/path/to/codelldb/extension/adapter/codelldb --port your_port'
 
   local handle, pid_or_err
   local opts = {
@@ -104,7 +104,7 @@ local dap = require('dap')
 dap.configurations.cpp = {
   {
     name = "Launch file",
-    type = "codelldb",
+    type = "lldb",
     request = "launch",
     program = function()
       return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
