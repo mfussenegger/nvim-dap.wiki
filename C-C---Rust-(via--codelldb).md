@@ -8,7 +8,7 @@ Install [codelldb](https://github.com/vadimcn/vscode-lldb):
 
 - Download the [VS Code extension](https://github.com/vadimcn/vscode-lldb/releases).
 - Unpack it. `.vsix` is a zip file and you can use `unzip` to extract the contents.
-- v1.6.10 works well for the configuration below, if you have problem, you can try this version.
+- [codelldb v1.6.10](https://github.com/vadimcn/vscode-lldb/releases/tag/v1.6.10) works well with the configuration below.Maybe you can try this version if you meet some problems.
 
 
 ## Adapter definition
