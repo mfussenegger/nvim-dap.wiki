@@ -24,6 +24,21 @@ dap.adapters.cppdbg = {
 ```
 
 
+If you're on Windows, use this definition instead:
+
+```lua
+local dap = require('dap')
+dap.adapters.cppdbg = {
+  id = 'cppdbg',
+  type = 'executable',
+  command = 'C:\\absolute\\path\\to\\cpptools\\extension\\debugAdapters\\bin\\OpenDebugAD7.exe',
+  options = {
+    detached = false
+  }
+}
+```
+
+
 ## Configuration
 
 The [VSCode C/C++ documentation][vscode_docs] contains a full reference for all options supported by the debug adapter.
