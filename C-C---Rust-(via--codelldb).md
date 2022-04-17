@@ -57,6 +57,9 @@ Note that any time you want to debug an application you'll have to launch the
 `nvim-dap` supports defining adapters as a function which it executes whenever the user starts a new debug session. This allows to start `codelldb` ad-hoc within the adapter definition
 
 
+(There would be an opportunity here to create a nvim-dap-codelldb extension, so that users don't have to copy & paste this (!))
+
+
 <details>
   <summary>For version 1.6.10 and earlier</summary>
 
