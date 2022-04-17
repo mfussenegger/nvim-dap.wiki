@@ -123,14 +123,16 @@ end
 local cmd = '/absolute/path/to/codelldb/extension/adapter/codelldb'
 
 local dap = require('dap')
--- This asks the system for a free port
-local tcp = vim.loop.new_tcp()
-tcp:bind('127.0.0.1', 0)
-local port = tcp:getsockname().port
-tcp:shutdown()
-tcp:close()
 
 dap.adapters.codelldb = function(on_adapter)
+  -- This asks the system for a free port
+  local tcp = vim.loop.new_tcp()
+  tcp:bind('127.0.0.1', 0)
+  local port = tcp:getsockname().port
+  tcp:shutdown()
+  tcp:close()
+
+  -- Start codelldb with the port
   local stdout = vim.loop.new_pipe(false)
   local stderr = vim.loop.new_pipe(false)
   local opts = {
@@ -168,8 +170,8 @@ dap.adapters.codelldb = function(on_adapter)
     port = port
   }
   -- 💀
-  -- Wait for codelldb to get ready and start listening
-  -- If you get connect errors, try to increase this or check the stderr (Open the REPL)
+  -- Wait for codelldb to get ready and start listening before telling nvim-dap to connect
+  -- If you get connect errors, try to increase 500 to a higher value, or check the stderr (Open the REPL)
   vim.defer_fn(function() on_adapter(adapter) end, 500)
 end
 ```
