@@ -8,30 +8,58 @@ Install [codelldb](https://github.com/vadimcn/vscode-lldb):
 
 - Download the [VS Code extension](https://github.com/vadimcn/vscode-lldb/releases).
 - Unpack it. `.vsix` is a zip file and you can use `unzip` to extract the contents.
-- [Codelldb v1.6.10](https://github.com/vadimcn/vscode-lldb/releases/tag/v1.6.10) works well with the configuration below.Maybe you can try this version if you meet some problems.
 
 
 ## Adapter definition
 
-The `codelldb` binary starts the debug process as a server type.
-Therefore you need to configure `nvim-dap` to attach to it.
+`codelldb` uses TCP for the DAP communication - that requires using the `server` type for the adapter definition. See `:help dap-adapter`.
 
-`nvim-dap` does not automatically start the server upon calling `require'dap'.continue()`.
+Using `server` means that by default nvim-dap won't launch `codelldb`
+automatically when you start a new debug session. Instead you have to start
+codelldb manually in a terminal whenever you want to start a debug session or
+add some extra logic to automate it. (Read on to see an example on how to automate it)
 
-You have multiple options here:
-* Start the server externally (e.g. upon entering a file of certain type, per keymap or some other way) and attach to it via a specified port.
+### Start codelldb manually in a terminal.
+
+
+Up to including version 1.6.10 you could launch `codelldb` and it printed out a port it was listening to:
+
 ```bash
-./codelldb --port your_port 
+$ codelldb
+Listening on port 13123
 ```
+
+Starting with version 1.7.0 it is necessary to specify the port:
+
+```bash
+$ codelldb --port 13000
+```
+
+
+To have nvim-dap connect to it, you can define an adapter like this:
+
+
 ```lua
 local dap = require('dap')
-dap.adapters.codelldb = function(callback, config)
--- specify in your configuration host = your_host , port = your_port
-    callback({ type = "server", host = config.host, port = config.port })
-end
+dap.adapters.codelldb = {
+  type = 'server'
+  host = '127.0.0.1',
+  port = 13000 -- 💀 Use the port printed out or specified with `--port`
+}
 ```
 
-* Use the adapter definition below, which spawns the server on every debug request, parses the used port from it and attaches to it.
+Note that any time you want to debug an application you'll have to launch the
+`codelldb` process in a terminal first.
+
+
+### Autolaunch codelldb
+
+`nvim-dap` supports defining adapters as a function which it executes whenever the user starts a new debug session. This allows to start `codelldb` ad-hoc within the adapter definition
+
+
+<details>
+  <summary>For version 1.6.10 and earlier</summary>
+
 ```lua
 local dap = require('dap')
 dap.adapters.codelldb = function(on_adapter)
@@ -84,6 +112,73 @@ dap.adapters.codelldb = function(on_adapter)
   end)
 end
 ```
+
+</details>
+
+<details>
+  <summary>For version 1.7.0 and later</summary>
+
+```lua
+-- 💀 Adjust the path to your executable
+local cmd = '/absolute/path/to/codelldb/extension/adapter/codelldb'
+
+local dap = require('dap')
+-- This asks the system for a free port
+local tcp = vim.loop.new_tcp()
+tcp:bind('127.0.0.1', 0)
+local port = tcp:getsockname().port
+tcp:shutdown()
+tcp:close()
+
+dap.adapters.codelldb = function(on_adapter)
+  local stdout = vim.loop.new_pipe(false)
+  local stderr = vim.loop.new_pipe(false)
+  local opts = {
+    stdio = {nil, stdout, stderr},
+    args = {'--port', tostring(port)},
+  }
+  local handle
+  local pid_or_err
+  handle, pid_or_err = vim.loop.spawn(cmd, opts, function(code)
+    stdout:close()
+    stderr:close()
+    handle:close()
+    if code ~= 0 then
+      print("codelldb exited with code", code)
+    end
+  end)
+  if not handle then
+    vim.notify("Error running codelldb: " .. tostring(pid_or_err), vim.log.levels.ERROR)
+    stdout:close()
+    stderr:close()
+    return
+  end
+  vim.notify('codelldb started. pid=' .. pid_or_err)
+  stderr:read_start(function(err, chunk)
+    assert(not err, err)
+    if chunk then
+      vim.schedule(function()
+        require("dap.repl").append(chunk)
+      end)
+    end
+  end)
+  local adapter = {
+    type = 'server',
+    host = '127.0.0.1',
+    port = port
+  }
+  -- 💀
+  -- Wait for codelldb to get ready and start listening
+  -- If you get connect errors, try to increase this or check the stderr (Open the REPL)
+  vim.defer_fn(function() on_adapter(adapter) end, 500)
+end
+```
+
+</details>
+
+
+---
+
 * **Rust-Tools only** If you are using this adapter for debugging Rust and are using the [rust-tools](https://github.com/simrat39/rust-tools.nvim) extension, there is a helper function defined for setting up `CodeLLDB`. 
 This helper function works the same way as the function defined in the point above.
 Set it up as defined [here](https://github.com/simrat39/rust-tools.nvim#a-better-debugging-experience).
