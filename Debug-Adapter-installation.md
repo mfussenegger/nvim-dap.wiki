@@ -378,6 +378,10 @@ dlv dap -l 127.0.0.1:38697 --log --log-output="dap"
 
 ## Ruby
 
+
+Via [nvim-dap-ruby](https://github.com/suketa/nvim-dap-ruby) or manually:
+
+
 - Install [readapt](https://github.com/castwide/readapt)
 - Add the adapter and configuration:
 
