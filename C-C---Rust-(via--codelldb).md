@@ -42,7 +42,7 @@ To have nvim-dap connect to it, you can define an adapter like this:
 ```lua
 local dap = require('dap')
 dap.adapters.codelldb = {
-  type = 'server'
+  type = 'server',
   host = '127.0.0.1',
   port = 13000 -- 💀 Use the port printed out or specified with `--port`
 }
