@@ -102,7 +102,7 @@ See [C/C++/Rust (codelldb)](https://github.com/mfussenegger/nvim-dap/wiki/C-C---
 
 ## C/C++/Rust (via lldb-vscode)
 
-Modern LLVM installations come with a binary called `lldb-vscode` (or `lldb-vscode-11`).
+Modern LLDB installations come with a binary called `lldb-vscode` (or `lldb-vscode-11`).
 
 Adapter:
 
