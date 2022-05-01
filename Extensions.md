@@ -4,6 +4,7 @@
 - [nvim-dap-virtual-text][1] - Inlines the values for variables as virtual text using treesitter.
 - [telescope-dap.nvim][4] - Integration for nvim-dap with telescope.nvim
 - [fzf-lua][fzf-lua] - UI integration for nvim-dap with `fzf`
+- [cmp-dap][cmp-dap] - nvim-cmp source for using DAP completions inside the REPL.
 
 ## Language specific extensions
 
@@ -34,3 +35,4 @@
 [dap-ruby]: https://github.com/suketa/nvim-dap-ruby
 [debug.rb]: https://github.com/ruby/debug
 [fzf-lua]: https://github.com/ibhagwan/fzf-lua
+[cmp-dap]: https://github.com/rcarriga/cmp-dap
