@@ -79,6 +79,10 @@ dap.configurations.java = {
 ```
 
 
+To get an overview of all available `attach` and `launch` options, take a look at [java-debug options](https://github.com/microsoft/vscode-java-debug#options). Keep in mind that any `java.debug` options are settings of the vscode-java client extension and not understood by the debug-adapter itself.
+
+
 [eclipse.jdt.ls]: https://github.com/eclipse/eclipse.jdt.ls
 [java-debug]: https://github.com/microsoft/java-debug
 [nvim-jdtls]: https://github.com/mfussenegger/nvim-jdtls
+
