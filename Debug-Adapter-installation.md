@@ -103,6 +103,7 @@ See [C/C++/Rust (codelldb)](https://github.com/mfussenegger/nvim-dap/wiki/C-C---
 ## C/C++/Rust (via lldb-vscode)
 
 Modern LLDB installations come with a binary called `lldb-vscode` (or `lldb-vscode-11`).
+For the following to work, make sure the binaries `lldb-vscode` depends on (`llvm-symbolizer`) are in your `PATH`.
 
 Adapter:
 
@@ -110,11 +111,10 @@ Adapter:
 local dap = require('dap')
 dap.adapters.lldb = {
   type = 'executable',
-  command = '/usr/bin/lldb-vscode', -- adjust as needed
-  name = "lldb"
+  command = '/usr/bin/lldb-vscode', -- adjust as needed, must be absolute path
+  name = 'lldb'
 }
 ```
-
 
 Configurations:
 
@@ -122,9 +122,9 @@ Configurations:
 local dap = require('dap')
 dap.configurations.cpp = {
   {
-    name = "Launch",
-    type = "lldb",
-    request = "launch",
+    name = 'Launch',
+    type = 'lldb',
+    request = 'launch',
     program = function()
       return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
     end,
@@ -143,20 +143,18 @@ dap.configurations.cpp = {
     --
     -- But you should be aware of the implications:
     -- https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html
-
-    runInTerminal = false,
+    -- runInTerminal = false,
 
     -- 💀
     -- If you use `runInTerminal = true` and resize the terminal window,
     -- lldb-vscode will receive a `SIGWINCH` signal which can cause problems
     -- To avoid that uncomment the following option
     -- See https://github.com/mfussenegger/nvim-dap/issues/236#issuecomment-1066306073
-    postRunCommands = {'process handle -p true -s false -n false SIGWINCH'}
+    -- postRunCommands = {'process handle -p true -s false -n false SIGWINCH'}
   },
 }
 
-
--- If you want to use this for rust and c, add something like this:
+-- If you want to use this for Rust and C, add something like this:
 
 dap.configurations.c = dap.configurations.cpp
 dap.configurations.rust = dap.configurations.cpp
