@@ -469,8 +469,8 @@ dap.configurations.haskell = {
 
 - Install [node-debug2][3]
   - `mkdir -p ~/dev/microsoft`
-  - `git clone https://github.com/microsoft/vscode-node-debug2.git ~/dev/microsoft`
-  - `cd vscode-node-debug2`
+  - `git clone https://github.com/microsoft/vscode-node-debug2.git ~/dev/microsoft/vscode-node-debug2`
+  - `cd ~/dev/microsoft/vscode-node-debug2`
   - `npm install`
   - `NODE_OPTIONS=--no-experimental-fetch npm run build`
 
