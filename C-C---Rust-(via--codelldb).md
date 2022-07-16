@@ -14,12 +14,7 @@ Install [codelldb](https://github.com/vadimcn/vscode-lldb):
 
 `codelldb` uses TCP for the DAP communication - that requires using the `server` type for the adapter definition. See `:help dap-adapter`.
 
-Using `server` means that by default nvim-dap won't launch `codelldb`
-automatically when you start a new debug session. Instead you have to start
-codelldb manually in a terminal whenever you want to start a debug session or
-add some extra logic to automate it. (Read on to see an example on how to automate it)
-
-### Start codelldb manually in a terminal.
+### Start codelldb manually in a terminal
 
 
 Up to including version 1.6.10 you could launch `codelldb` and it printed out a port it was listening to:
@@ -48,16 +43,29 @@ dap.adapters.codelldb = {
 }
 ```
 
-Note that any time you want to debug an application you'll have to launch the
-`codelldb` process in a terminal first.
+With this adapter definition you'll have to launch `codelldb` manually in a
+terminal first whenever you want to debug your application.
+
+### Start codelldb automatically
+
+If you want nvim-dap to automatically spawn the debug adapter before
+connecting, you can use the following for version 1.7.0 and later:
 
 
-### Autolaunch codelldb
+```lua
+dap.adapters.codelldb = {
+  type = 'server',
+  port = "${port}",
+  executable = {
+    -- CHANGE THIS to your path!
+    command = '/absolute/path/to/codelldb/extension/adapter/codelldb',
+    args = {"--port", "${port}"},
 
-`nvim-dap` supports defining adapters as a function which it executes whenever the user starts a new debug session. This allows to start `codelldb` ad-hoc within the adapter definition
-
-
-(There would be an opportunity here to create a nvim-dap-codelldb extension, so that users don't have to copy & paste this (!))
+    -- On windows you may have to uncomment this:
+    -- detached = false,
+  }
+}
+```
 
 
 <details>
@@ -113,69 +121,6 @@ dap.adapters.codelldb = function(on_adapter)
       end)
     end
   end)
-end
-```
-
-</details>
-
-<details>
-  <summary>For version 1.7.0 and later</summary>
-
-```lua
--- 💀 Adjust the path to your executable
-local cmd = '/absolute/path/to/codelldb/extension/adapter/codelldb'
-
-local dap = require('dap')
-
-dap.adapters.codelldb = function(on_adapter)
-  -- This asks the system for a free port
-  local tcp = vim.loop.new_tcp()
-  tcp:bind('127.0.0.1', 0)
-  local port = tcp:getsockname().port
-  tcp:shutdown()
-  tcp:close()
-
-  -- Start codelldb with the port
-  local stdout = vim.loop.new_pipe(false)
-  local stderr = vim.loop.new_pipe(false)
-  local opts = {
-    stdio = {nil, stdout, stderr},
-    args = {'--port', tostring(port)},
-  }
-  local handle
-  local pid_or_err
-  handle, pid_or_err = vim.loop.spawn(cmd, opts, function(code)
-    stdout:close()
-    stderr:close()
-    handle:close()
-    if code ~= 0 then
-      print("codelldb exited with code", code)
-    end
-  end)
-  if not handle then
-    vim.notify("Error running codelldb: " .. tostring(pid_or_err), vim.log.levels.ERROR)
-    stdout:close()
-    stderr:close()
-    return
-  end
-  vim.notify('codelldb started. pid=' .. pid_or_err)
-  stderr:read_start(function(err, chunk)
-    assert(not err, err)
-    if chunk then
-      vim.schedule(function()
-        require("dap.repl").append(chunk)
-      end)
-    end
-  end)
-  local adapter = {
-    type = 'server',
-    host = '127.0.0.1',
-    port = port
-  }
-  -- 💀
-  -- Wait for codelldb to get ready and start listening before telling nvim-dap to connect
-  -- If you get connect errors, try to increase 500 to a higher value, or check the stderr (Open the REPL)
-  vim.defer_fn(function() on_adapter(adapter) end, 500)
 end
 ```
 
