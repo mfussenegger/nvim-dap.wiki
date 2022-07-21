@@ -371,6 +371,23 @@ dap.configurations.ruby = {
 }
 ```
 
+### Local filesystem mapping
+
+If you try to set breakpoints and get a message like `"#{path} is not available`, you'll need to send the `localfs=true` argument as part of the attach request:
+
+```diff
+{
+      type = "ruby",
+      name = "ruby",
+      request = "attach",
++     localfs = true,
+      command = "rspec",
+      script = "${file}",
+      port = 38698,
+      server = "127.0.0.1",
+    },
+```
+
 ## Dart
 See https://github.com/puremourning/vimspector/issues/4 for reference.
 
