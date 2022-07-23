@@ -347,7 +347,46 @@ dlv dap -l 127.0.0.1:38697 --log --log-output="dap"
 
 Via [nvim-dap-ruby](https://github.com/suketa/nvim-dap-ruby) or manually:
 
+### with Ruby Debug
 
+Add [`debug`](https://github.com/ruby/debug) to your `Gemfile`
+
+```lua
+dap.adapters.ruby = function(callback, config)
+  callback {
+    type = "server",
+    host = "127.0.0.1",
+    port = "${port}",
+    executable = {
+      command = "bundle",
+      args = { "exec", "rdbg", "-n", "--open", "--port", "${port}",
+        "-c", "--", "bundle", "exec", config.command, config.script,
+      },
+    },
+  }
+end
+
+dap.configurations.ruby = {
+  {
+    type = "ruby",
+    name = "debug current file",
+    request = "attach",
+    localfs = true,
+    command = "ruby",
+    script = "${file}",
+  },
+  {
+    type = "ruby",
+    name = "run current spec file",
+    request = "attach",
+    localfs = true,
+    command = "rspec",
+    script = "${file}",
+  },
+}
+```
+
+### with redapt
 - Install [readapt](https://github.com/castwide/readapt)
 - Add the adapter and configuration:
 
@@ -371,22 +410,7 @@ dap.configurations.ruby = {
 }
 ```
 
-### Local filesystem mapping
 
-If you try to set breakpoints and get a message like `"#{path} is not available`, you'll need to send the `localfs=true` argument as part of the attach request:
-
-```diff
-{
-      type = "ruby",
-      name = "ruby",
-      request = "attach",
-+     localfs = true,
-      command = "rspec",
-      script = "${file}",
-      port = 38698,
-      server = "127.0.0.1",
-    },
-```
 
 ## Dart
 See https://github.com/puremourning/vimspector/issues/4 for reference.
