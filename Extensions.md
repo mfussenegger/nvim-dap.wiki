@@ -15,6 +15,7 @@
 - [jester][jester] - A Neovim plugin to easily run and debug Jest tests
 - [rust-tools.nvim][rust-tools] - Tools for better development in rust using neovim
 - [nvim-dap-ruby][dap-ruby] - An extension providing adapter definition and configurations for [debug.rb][debug.rb]
+- [nvim-dap-vscode-js][dap-vscode-js] - An extension providing configurations for the [official vscode js debugger][vscode-js-debug], which runs javascript/typescript (both in-browser and node.js)
 
 ## Polyglot language extensions
 
@@ -36,3 +37,5 @@
 [debug.rb]: https://github.com/ruby/debug
 [fzf-lua]: https://github.com/ibhagwan/fzf-lua
 [cmp-dap]: https://github.com/rcarriga/cmp-dap
+[dap-vscode-js]: https://github.com/mxsdev/nvim-dap-vscode-js
+[vscode-js-debug]: https://github.com/microsoft/vscode-js-debug
