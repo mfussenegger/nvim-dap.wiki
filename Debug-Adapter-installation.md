@@ -524,8 +524,10 @@ dap.configurations.javascript = {
 
 
 Using [vscode-js-debug](https://github.com/microsoft/vscode-js-debug) instead
-of [node-debug2][3] is not supported because it requires undocumented
+of [node-debug2][3] is not supported directly because it requires undocumented
 debug-adapter-protocol extensions. See https://github.com/microsoft/vscode-js-debug/issues/969
+
+There is, however, a language specific extension [nvim-dap-vscode-js][dap-vscode-js] which provides support for these dap extensions. See the documentation on that repo for installation instructions.
 
 ## Javascript Chrome
 
@@ -721,4 +723,5 @@ dap.configurations.elixir = {
 [2]: https://github.com/phoityne/haskell-debug-adapter
 [3]: https://github.com/microsoft/vscode-node-debug2
 [4]: https://github.com/jbyuki/one-small-step-for-vimkind
+[dap-vscode-js]: https://github.com/mxsdev/nvim-dap-vscode-js
 
