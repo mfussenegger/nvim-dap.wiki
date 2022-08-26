@@ -20,6 +20,7 @@
 - [Neovim Lua](#neovim-lua)
 - [.NET (csharp, fsharp)](#Dotnet)
 - [Elixir](#Elixir)
+- [Godot gdscript](#godot-gdscript)
 
 ---
 
@@ -718,10 +719,52 @@ dap.configurations.elixir = {
 }
 ```
 
+## Godot GDScript
+
+Godot 4.0 includes support for the debug adapter protocol.
+
+You need to have a Godot instance running to use it.
+
+
+Adapter definition:
+
+```lua
+local dap = require('dap')
+dap.adapters.godot = {
+  type = "server",
+  host = '127.0.0.1',
+  port = 6006,
+}
+```
+
+The port must match the Godot setting. Go to **Editor** -> **Editor Settings**,
+then find **Debug Adapter** under **Network**:
+
+![image](https://user-images.githubusercontent.com/38700/186951662-8a9e340a-498a-48f9-931d-dae0bffe67bd.png)
+
+
+
+Configuration:
+
+```lua
+dap.configurations.gdscript = {
+  {
+    type = "godot",
+    request = "launch",
+    name = "Launch scene",
+    project = "${workspaceFolder}",
+    launch_scene = true,
+  }
+}
+```
+
+See the `Configuration` section in the
+[godot-vscode-plugin](https://github.com/godotengine/godot-vscode-plugin#gdscript-debugger)
+README for a description of the configuration properties.
+
 
 [1]: https://github.com/mfussenegger/nvim-dap-python
 [2]: https://github.com/phoityne/haskell-debug-adapter
 [3]: https://github.com/microsoft/vscode-node-debug2
 [4]: https://github.com/jbyuki/one-small-step-for-vimkind
 [dap-vscode-js]: https://github.com/mxsdev/nvim-dap-vscode-js
-
