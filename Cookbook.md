@@ -193,5 +193,5 @@ If you did:
 
 You can bind building the project to some hotkey:
 ```lua
-local map = vim.api.nvim_set_keymap('n', '<C-b>', ':lua vim.g.dotnet_build_project()<CR>', { noremap = true, silent = true })
+vim.api.nvim_set_keymap('n', '<C-b>', ':lua vim.g.dotnet_build_project()<CR>', { noremap = true, silent = true })
 ```
