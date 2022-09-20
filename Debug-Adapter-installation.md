@@ -19,6 +19,7 @@
 - [Scala](#Scala)
 - [Neovim Lua](#neovim-lua)
 - [.NET (csharp, fsharp)](#Dotnet)
+- [Unity](#Unity)
 - [Elixir](#Elixir)
 - [Godot gdscript](#godot-gdscript)
 
@@ -650,7 +651,7 @@ Possible via [one-small-step-for-vimkind][4]
 
 ## Dotnet
 
-Install [netcoredbg](https://github.com/Samsung/netcoredbg), either via:
+Install [netcoredbg](https://github.com/Unity-Technologies/vscode-unity-debug), either via:
 
  - Your package manager
  - Downloading it from the release page and extracting it to a folder
@@ -683,6 +684,34 @@ dap.configurations.cs = {
 }
 ```
 
+## Unity
+
+Install [vscode-unity-debug](https://github.com/Unity-Technologies/vscode-unity-debug)
+
+Install [mono](https://github.com/mono/mono) dependency if doesn't exist
+
+Add the adapter configuration:
+
+```lua
+dap.adapters.unity = {
+  type = 'executable',
+  command = '<path-to-mono-directory>/Commands/mono',
+  args = {'<path-to-unity-debug-directory>/unity.unity-debug-x.x.x/bin/UnityDebug.exe'}
+}
+```
+
+Add a configuration:
+
+```lua
+dap.configurations.cs = {
+  {
+  type = 'unity',
+  request = 'attach',
+  name = 'Unity Editor',
+  }
+}
+
+```
 
 ## Elixir
 
