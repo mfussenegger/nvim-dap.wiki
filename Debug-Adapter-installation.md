@@ -651,7 +651,7 @@ Possible via [one-small-step-for-vimkind][4]
 
 ## Dotnet
 
-Install [netcoredbg](https://github.com/Unity-Technologies/vscode-unity-debug), either via:
+Install [netcoredbg](https://github.com/Samsung/netcoredbg), either via:
 
  - Your package manager
  - Downloading it from the release page and extracting it to a folder
