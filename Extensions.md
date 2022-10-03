@@ -19,7 +19,7 @@
 
 ## Polyglot language extensions
 
-- [vim-ulttest][6] - Test runner building upon vim-test with nvim-dap support.
+- [neotest][6] - Test runner with nvim-dap support.
 
 
 [1]: https://github.com/theHamsta/nvim-dap-virtual-text
@@ -27,7 +27,7 @@
 [3]: https://github.com/mfussenegger/nvim-jdtls
 [4]: https://github.com/nvim-telescope/telescope-dap.nvim
 [5]: https://github.com/scalameta/nvim-metals
-[6]: https://github.com/rcarriga/vim-ultest
+[6]: https://github.com/nvim-neotest/neotest
 [7]: https://github.com/rcarriga/nvim-dap-ui
 [8]: https://github.com/leoluz/nvim-dap-go
 [9]: https://github.com/go-delve/delve
