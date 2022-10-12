@@ -203,12 +203,12 @@ For a minimal setup on building lldb-vscode:
 - same for lldb-server `cmake --build $LLVM_ROOT/build --target
   lldb-server`.
 
-### Installation on Mac
-An easy way to install `lldb-vscode` on Mac is to use `brew`
+### Installation with Homebrew
+An easy way to install `lldb-vscode` is to use `brew`
 ```bash
 $ brew install llvm
 ```
-Then executable file `lldb-vscode` and `lldb-server` are under this path `/usr/local/Cellar/llvm/13.0.1_1/bin`.
+Then executable file `lldb-vscode` and `lldb-server` are under this path `$(brew --prefix llvm)/bin`.
 ## Mockdebug
 
 Vscode offers a [mock implementation for a debug adapter for testing](https://github.com/Microsoft/vscode-mock-debug). It can "debug" READMEs.
