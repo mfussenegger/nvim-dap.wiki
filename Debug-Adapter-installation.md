@@ -789,14 +789,16 @@ dap.configurations.gdscript = {
 ```
 # Bash
 
-Configuration :
+Add the adapter configuration :
 ```
 dap.adapters.bashdb = {
   type = 'executable';
   command = vim.fn.stdpath("data") .. '/mason/packages/bash-debug-adapter/bash-debug-adapter';
   name = 'bashdb';
 }
-
+```lua
+Add the configuration :
+```lua
 dap.configurations.sh = {
   {
     type = 'bashdb';
