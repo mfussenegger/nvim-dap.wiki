@@ -787,16 +787,21 @@ dap.configurations.gdscript = {
   }
 }
 ```
+
+See the `Configuration` section in the
+[godot-vscode-plugin](https://github.com/godotengine/godot-vscode-plugin#gdscript-debugger)
+README for a description of the configuration properties.
+
 # Bash
 
 Add the adapter configuration :
-```
+```lua
 dap.adapters.bashdb = {
   type = 'executable';
   command = vim.fn.stdpath("data") .. '/mason/packages/bash-debug-adapter/bash-debug-adapter';
   name = 'bashdb';
 }
-```lua
+```
 Add the configuration :
 ```lua
 dap.configurations.sh = {
@@ -821,10 +826,6 @@ dap.configurations.sh = {
   }
 }
 ```
-
-See the `Configuration` section in the
-[godot-vscode-plugin](https://github.com/godotengine/godot-vscode-plugin#gdscript-debugger)
-README for a description of the configuration properties.
 
 
 [1]: https://github.com/mfussenegger/nvim-dap-python
