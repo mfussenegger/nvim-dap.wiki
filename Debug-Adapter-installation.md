@@ -91,8 +91,7 @@ dap.configurations.python = {
 ```
 You can refer to the virtualenv environment variable with
 ```shell
-local venv = os.getenv("VIRTUAL_ENV")
-command = vim.fn.getcwd() .. string.format("%s/bin/python",venv) 
+command = os.getenv("VIRTUAL_ENV") .. "/bin/python"
 ```
 
 ## C/C++/Rust (via [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools))
