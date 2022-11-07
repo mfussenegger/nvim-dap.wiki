@@ -58,6 +58,7 @@ A configuration to launch a main class could look like this:
 ```lua
 local dap = require('dap')
 dap.configurations.java = {
+  {
      -- You need to extend the classPath to list your dependencies.
      -- `nvim-jdtls` would automatically add the `classPaths` property if it is missing
     classPaths = {},
