@@ -41,11 +41,13 @@ See `:help lua-commands`
 ## Python
 
 
-Install [debugpy](https://github.com/microsoft/debugpy)
+Install [debugpy](https://github.com/microsoft/debugpy) into a virtualenv
 
-```
-python -m venv path/to/virtualenvs/debugpy
-path/to/virtualenvs/debugpy/bin/python -m pip install debugpy
+```bash
+mkdir .virtualenvs
+cd .virtualenvs
+python -m venv debugpy
+debugpy/bin/python -m pip install debugpy
 ```
 
 You can then either use [nvim-dap-python][1] - it comes with adapter and configurations definitions - or define them manually as follows:
