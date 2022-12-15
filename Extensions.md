@@ -3,6 +3,7 @@
 - [nvim-dap-ui][7] - Experimental UI for nvim-dap
 - [nvim-dap-virtual-text][1] - Inlines the values for variables as virtual text using treesitter.
 - [telescope-dap.nvim][4] - Integration for nvim-dap with telescope.nvim
+- [telescope-dapzzzz][10] - facilitate dap to load vscode adapter configure file or user custom configure file
 - [fzf-lua][fzf-lua] - UI integration for nvim-dap with `fzf`
 - [cmp-dap][cmp-dap] - nvim-cmp source for using DAP completions inside the REPL.
 
@@ -31,6 +32,7 @@
 [7]: https://github.com/rcarriga/nvim-dap-ui
 [8]: https://github.com/leoluz/nvim-dap-go
 [9]: https://github.com/go-delve/delve
+[10]: https://github.com/HUAHUAI23/telescope-dapzzzz
 [jester]: https://github.com/David-Kunz/jester
 [rust-tools]: https://github.com/simrat39/rust-tools.nvim
 [dap-ruby]: https://github.com/suketa/nvim-dap-ruby
