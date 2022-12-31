@@ -600,6 +600,7 @@ dap.adapters.firefox = {
 }
 
 dap.configurations.typescript = {
+  {  
   name = 'Debug with Firefox',
   type = 'firefox',
   request = 'launch',
@@ -607,6 +608,7 @@ dap.configurations.typescript = {
   url = 'http://localhost:3000',
   webRoot = '${workspaceFolder}',
   firefoxExecutable = '/usr/bin/firefox'
+  }
 }
 ```
 
