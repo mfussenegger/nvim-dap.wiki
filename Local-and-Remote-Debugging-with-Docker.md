@@ -147,7 +147,7 @@ local dap = {
   adapters = {
     go = {
       type = "server",
-      port = 9005,
+      port = 9004,
     }
   },
   configurations = {
