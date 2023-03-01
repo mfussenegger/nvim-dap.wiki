@@ -108,6 +108,64 @@ M.launch_go_debugger = function(args)
     dap.repl.open()
 end
 ```  
+### Alternative Golang setup with docker compose
+go-delve.Dockerfile
+```Dockerfile
+FROM golang:1.20
+RUN go install github.com/go-delve/delve/cmd/dlv@latest
+ENTRYPOINT /go/bin/dlv
+```
+docker-compose.yaml
+```yaml
+services:
+  debug:
+    build:
+      context: .
+      dockerfile: ./docker/go-delve.Dockerfile
+    entrypoint: dlv
+    working_dir: /opt/app
+    restart: unless-stopped
+    ports:
+      - 9004:9004
+    command:
+      - "debug"
+      - "--headless"
+      - "--listen=:9004"
+      - "--api-version=2"
+      - "--accept-multiclient"
+      - "--log"
+      - "./cmd/myapp"
+      - "--"
+      - "-c" # myapp arguments
+      - "./config.yaml"
+    volumes:
+      - ./:/opt/app
+```
+nvim dap configuration
+```lua
+local dap = {
+  adapters = {
+    go = {
+      type = "server",
+      port = 9005,
+    }
+  },
+  configurations = {
+    go = {
+      {
+         type = "go",
+         name = "delve container debug",
+         request = "attach",
+         mode = "remote",
+         substitutepath = {{
+           from = "${workspacefolder}",
+           to = "/opt/app",
+         }},   
+      }
+    },
+  }
+}
+```
 
 ## Python
 
