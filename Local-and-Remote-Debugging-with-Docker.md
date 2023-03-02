@@ -134,6 +134,7 @@ services:
       - "--api-version=2"
       - "--accept-multiclient"
       - "--log"
+      #- "--log-output=debugger,rpc,dap"
       - "./cmd/myapp"
       - "--"
       - "-c" # myapp arguments
@@ -158,7 +159,7 @@ local dap = {
          request = "attach",
          mode = "remote",
          substitutepath = {{
-           from = "${workspacefolder}",
+           from = "${workspaceFolder}",
            to = "/opt/app",
          }},   
       }
