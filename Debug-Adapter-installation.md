@@ -485,6 +485,62 @@ dap.configurations.haskell = {
 
 ## Javascript
 
+### vscode-js-debug
+
+The is a language specific extension [nvim-dap-vscode-js][dap-vscode-js] which provides the adapter definition and configurations. See the documentation on that repo for installation instructions.
+
+
+A Manual setup looks like this:
+
+- Make sure you're using nvim-dap 0.6.0 (Currently unreleased, use latest master)
+- Install [vscode-js-debug](https://github.com/microsoft/vscode-js-debug]):
+  - Download a `tar.gz` from their [releases](https://github.com/microsoft/vscode-js-debug/releases) page. You need at least version 1.77.0
+  - Extract it to some folder via `tar xvzf path/to/vscode-js-debug.tar.gz`.
+
+
+- Add the adapter definition:
+
+```lua
+require("dap").adapters["pwa-node"] = function(on_config, config, parent)
+  local target = config["__pendingTargetId"]
+  if target and parent then
+    local adapter = parent.adapter --[[@as ServerAdapter]]
+    on_config({
+      type = "server",
+      host = "localhost",
+      port = adapter.port
+    })
+  else
+    on_config({
+      type = "server",
+      host = "localhost",
+      port = "${port}",
+      executable = {
+        command = "node",
+        -- 💀 Make sure to update this path to point to your installation
+        args = {"/path/to/js-debug/src/dapDebugServer.js", "${port}"},
+      }
+    })
+  end
+end
+```
+
+- Add a configuration:
+
+```lua
+require("dap").configurations.javascript = {
+  {
+    type = "pwa-node",
+    request = "launch",
+    name = "Launch file",
+    program = "${file}",
+    cwd = "${workspaceFolder}",
+  },
+}
+```
+
+
+### node-debug2
 
 - Install [node-debug2][3]
   - `mkdir -p ~/dev/microsoft`
@@ -524,13 +580,6 @@ dap.configurations.javascript = {
 }
 ```
 
-
-
-Using [vscode-js-debug](https://github.com/microsoft/vscode-js-debug) instead
-of [node-debug2][3] is not supported directly because it requires undocumented
-debug-adapter-protocol extensions. See https://github.com/microsoft/vscode-js-debug/issues/969
-
-There is, however, a language specific extension [nvim-dap-vscode-js][dap-vscode-js] which provides support for these dap extensions. See the documentation on that repo for installation instructions.
 
 ## Javascript Chrome
 
