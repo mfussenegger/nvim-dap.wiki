@@ -501,28 +501,16 @@ A Manual setup looks like this:
 - Add the adapter definition:
 
 ```lua
-require("dap").adapters["pwa-node"] = function(on_config, config, parent)
-  local target = config["__pendingTargetId"]
-  if target and parent then
-    local adapter = parent.adapter --[[@as ServerAdapter]]
-    on_config({
-      type = "server",
-      host = "localhost",
-      port = adapter.port
-    })
-  else
-    on_config({
-      type = "server",
-      host = "localhost",
-      port = "${port}",
-      executable = {
-        command = "node",
-        -- 💀 Make sure to update this path to point to your installation
-        args = {"/path/to/js-debug/src/dapDebugServer.js", "${port}"},
-      }
-    })
-  end
-end
+require("dap").adapters["pwa-node"] = {
+  type = "server",
+  host = "localhost",
+  port = "${port}",
+  executable = {
+    command = "node",
+    -- 💀 Make sure to update this path to point to your installation
+    args = {"/path/to/js-debug/src/dapDebugServer.js", "${port}"},
+  }
+}
 ```
 
 - Add a configuration:
