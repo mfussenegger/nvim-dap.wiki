@@ -7,6 +7,7 @@
 - [Go (using delve directly)](#go-using-delve-directly)
 - [Java](https://github.com/mfussenegger/nvim-dap/wiki/Java)
 - [Mockdebug](#Mockdebug)
+- [Perl](#Perl)
 - [Python](#Python)
 - [Ruby](#Ruby)
 - [Dart](#Dart)
@@ -678,6 +679,37 @@ dap.configurations.php = {
 ```
 Supported configuration options for PHP can be found under *Supported launch.json settings* at the
 [vscode-php-debug](https://github.com/xdebug/vscode-php-debug#supported-launchjson-settings) repo.
+
+## Perl
+
+Install Perl::LanguageServer from cpan, e.g. via `cpanm Perl::LanguageServer`.
+
+You have to run the lsp in the background via: `perl -MPerl::LanguageServer -e "Perl::LanguageServer::run" -- --port 27011 --version "2.5.0"`
+
+Add the adapter configuration:
+```lua
+dap.adapters.perlsp = {
+    type = 'server';
+    host = '127.0.0.1';
+    port = '27011';
+}
+
+dap.configurations.perl = {
+    {
+        name = 'Launch Perl';
+        type = 'perlsp';
+        request = 'launch';
+        program = "${workspaceFolder}/${relativeFile}";
+        reloadModules = true;
+        stopOnEntry = false;
+        cwd = "${workspaceFolder}";
+    }
+}
+```
+
+Port 27011 is just an arbitrary port which has to be open.
+
+There is an issue with the hover() method, but scopes widget for variables works fine. If you want hover-behavior you could explore dapui's eval method which is working.
 
 ## Scala
 
