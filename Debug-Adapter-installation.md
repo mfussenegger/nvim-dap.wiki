@@ -709,7 +709,11 @@ dap.configurations.perl = {
 
 Port 27011 is just an arbitrary port which has to be open.
 
-There is an issue with the hover() method, but scopes widget for variables works fine. If you want hover-behavior you could explore dapui's eval method which is working.
+There is an issue with the hover() method because the "$", "@" and "%" signs are not handled properly per default. You can fix it by adding them to iskeyword:
+
+```lua
+vim.opt.iskeyword:append({"$", "@-@", "%"})
+```
 
 ## Scala
 
