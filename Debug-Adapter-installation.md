@@ -493,7 +493,7 @@ The is a language specific extension [nvim-dap-vscode-js][dap-vscode-js] which p
 
 A Manual setup looks like this:
 
-- Make sure you're using nvim-dap 0.6.0 (Currently unreleased, use latest master)
+- Make sure you're using nvim-dap 0.6.0+
 - Install [vscode-js-debug](https://github.com/microsoft/vscode-js-debug):
   - Download a `tar.gz` from their [releases](https://github.com/microsoft/vscode-js-debug/releases) page. You need at least version 1.77.0
   - Extract it to some folder via `tar xvzf path/to/vscode-js-debug.tar.gz`.
