@@ -495,7 +495,7 @@ A Manual setup looks like this:
 
 - Make sure you're using nvim-dap 0.6.0+
 - Install [vscode-js-debug](https://github.com/microsoft/vscode-js-debug):
-  - Download a `tar.gz` from their [releases](https://github.com/microsoft/vscode-js-debug/releases) page. You need at least version 1.77.0
+  - Download `js-debug-dap-${version}.tar.gz` from their [releases](https://github.com/microsoft/vscode-js-debug/releases) page. You need at least version 1.77.0 (it might be not available yet in newer versions)
   - Extract it to some folder via `tar xvzf path/to/vscode-js-debug.tar.gz`.
 
 
