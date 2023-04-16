@@ -158,7 +158,7 @@ dap.configurations.c = dap.configurations.cpp
 dap.configurations.rust = dap.configurations.cpp
 ```
 
-You can get rust types if you have rust-lldb installed (it comes with rustup) by adding:
+You can get rust types by adding:
 ```lua
 dap.configurations.rust = {
   {
