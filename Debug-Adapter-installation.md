@@ -15,6 +15,7 @@
 - [Javascript/Chrome](#Javascript-chrome)
 - [Javascript/Firefox](#Javascript-firefox)
 - [Javascript/Node](#Javascript)
+- [Javascript/Deno](#Javascript-deno)
 - [Mockdebug](#Mockdebug)
 - [Neovim Lua](#neovim-lua)
 - [PHP](#PHP)
@@ -565,6 +566,52 @@ dap.configurations.javascript = {
     type = 'node2',
     request = 'attach',
     processId = require'dap.utils'.pick_process,
+  },
+}
+```
+
+## Javascript-Deno
+
+### vscode-js-debug
+
+- Make sure you're using nvim-dap 0.6.0+
+- Install [vscode-js-debug](https://github.com/microsoft/vscode-js-debug):
+  - Download `js-debug-dap-${version}.tar.gz` from their [releases](https://github.com/microsoft/vscode-js-debug/releases) page. You need at least version 1.77.0 (it might be not available yet in newer versions)
+  - Extract it to some folder via `tar xvzf path/to/vscode-js-debug.tar.gz`.
+
+
+- Add the adapter definition:
+
+```lua
+require("dap").adapters["pwa-node"] = {
+  type = "server",
+  host = "localhost",
+  port = "${port}",
+  executable = {
+    command = "node",
+    -- 💀 Make sure to update this path to point to your installation
+    args = {"/path/to/js-debug/src/dapDebugServer.js", "${port}"},
+  }
+}
+```
+
+- Add a configuration:
+
+```lua
+dap.configurations.typescript = {
+  {
+    type = 'pwa-node',
+    request = 'launch',
+    name = "Launch file",
+    runtimeExecutable = "deno",
+    runtimeArgs = {
+      "run",
+      "--inspect-wait",
+      "--allow-all"
+    },
+    program = "${file}",
+    cwd = "${workspaceFolder}",
+    attachSimplePort = 9229,
   },
 }
 ```
