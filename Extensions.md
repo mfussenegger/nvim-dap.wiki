@@ -18,6 +18,7 @@
 - [nvim-dap-ruby][dap-ruby] - An extension providing adapter definition and configurations for [debug.rb][debug.rb]
 - [nvim-dap-vscode-js][dap-vscode-js] - An extension providing configurations for the [official vscode js debugger][vscode-js-debug], which runs javascript/typescript (both in-browser and node.js)
 - [haskell-tools.nvim][haskell-tools] - Haskell tools for neovim. Can discover [haskell-debug-adapter][haskell-debug-adapter] launch configurations for cabal and stack projects.
+- [deno.nvim][deno.nvim] - A plugin to improve deno experience in neovim 
 
 ## Polyglot language extensions
 
@@ -44,3 +45,4 @@
 [vscode-js-debug]: https://github.com/microsoft/vscode-js-debug
 [haskell-tools]: https://github.com/mrcjkb/haskell-tools.nvim
 [haskell-debug-adapter]: https://github.com/phoityne/haskell-debug-adapter
+[deno.nvim]: https://github.com/sigmaSd/deno-nvim
