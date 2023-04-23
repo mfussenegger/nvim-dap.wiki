@@ -205,6 +205,7 @@ dap.configurations.rust = {
     end,
     -- ...,
   }
+}
 ```
 
 If you want to be able to attach to running processes, add another configuration entry like described here:
