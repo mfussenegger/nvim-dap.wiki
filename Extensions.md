@@ -6,6 +6,7 @@
 - [telescope-dapzzzz][10] - facilitate dap to load vscode adapter configure file or user custom configure file
 - [fzf-lua][fzf-lua] - UI integration for nvim-dap with `fzf`
 - [cmp-dap][cmp-dap] - nvim-cmp source for using DAP completions inside the REPL.
+- [nvim-dap-repl-highlights][nvim-dap-repl-highlights] - Add syntax highlighting to the dap REPL.
 
 ## Language specific extensions
 
@@ -46,3 +47,4 @@
 [haskell-tools]: https://github.com/mrcjkb/haskell-tools.nvim
 [haskell-debug-adapter]: https://github.com/phoityne/haskell-debug-adapter
 [deno.nvim]: https://github.com/sigmaSd/deno-nvim
+[nvim-dap-repl-highlights]: https://github.com/LiadOz/nvim-dap-repl-highlights
