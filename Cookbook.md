@@ -257,7 +257,6 @@ vim.api.nvim_create_user_command("RunScriptWithArgs", function(t)
 		"Do you approve? ",
 		"&Yes\n&No", 1
 	)
-	print("approval is " .. tostring(approval))
 	if approval == 1 then
 		dap.run({
 			type = vim.bo.filetype,
