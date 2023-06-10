@@ -13,9 +13,10 @@
 - [Haskell](#Haskell)
 - [Java](https://github.com/mfussenegger/nvim-dap/wiki/Java)
 - [Javascript/Chrome](#Javascript-chrome)
+- [Javascript/Deno](#Javascript-deno)
 - [Javascript/Firefox](#Javascript-firefox)
 - [Javascript/Node](#Javascript)
-- [Javascript/Deno](#Javascript-deno)
+- [Lua](#lua)
 - [Mockdebug](#Mockdebug)
 - [Neovim Lua](#neovim-lua)
 - [PHP](#PHP)
@@ -815,6 +816,47 @@ vim.opt.iskeyword:append({"$", "@-@", "%"})
 ## Scala
 
 Possible via [nvim-metals](https://github.com/scalameta/nvim-metals)
+
+
+## Lua
+
+### local-lua-debugger-vscode
+
+Install [local-lua-debugger-vscode](https://github.com/tomblind/local-lua-debugger-vscode), either via:
+
+- Your package manager
+- From source:
+    - git clone https://github.com/tomblind/local-lua-debugger-vscode
+    - cd local-lua-debugger-vscode
+    - npm install
+    - npm run build
+
+Configure the adapter:
+
+```lua
+local dap = require("dap")
+dap.adapters["local-lua"] = {
+  type = "executable",
+  command = "node",
+  args = {
+    "/absolute/path/to/local-lua-debugger-vscode/extension/debugAdapter.js"
+  },
+  enrich_config = function(config, on_config)
+    if not config["extensionPath"] then
+      local c = vim.deepcopy(config)
+      -- 💀 If this is missing or wrong you'll see 
+      -- "module 'lldebugger' not found" errors in the dap-repl when trying to launch a debug session
+      c.extensionPath = "/absolute/path/to/local-lua-debugger-vscode/"
+      on_config(c)
+    else
+      on_config(config)
+    end
+}
+```
+
+If you install local-lua-debugger via a package manager, it may create a
+`local-lua-dbg` (or similar) executable, which you can use as `command` instead
+of invoking `node`.
 
 
 ## Neovim Lua
