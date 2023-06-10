@@ -851,6 +851,7 @@ dap.adapters["local-lua"] = {
     else
       on_config(config)
     end
+  end,
 }
 ```
 
