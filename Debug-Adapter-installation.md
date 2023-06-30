@@ -860,6 +860,9 @@ If you install local-lua-debugger via a package manager, it may create a
 of invoking `node`.
 
 
+See [Debugging Lua in Neovim](https://zignar.net/2023/06/10/debugging-lua-in-neovim/) for how to use this with Neovim itself as custom Lua interpreter.
+
+
 ## Neovim Lua
 
 Possible via [one-small-step-for-vimkind][4]
