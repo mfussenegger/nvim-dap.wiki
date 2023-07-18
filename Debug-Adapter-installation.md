@@ -1,6 +1,6 @@
 ### Contents
 
-- [.NET (csharp, fsharp)](#Dotnet)
+- [.NET (csharp, fsharp)](#dotnet)
 - [Bash via bashdb](#bash)
 - [C/C++/Rust (via codelldb)](#ccrust-via-codelldb)
 - [C/C++/Rust (via lldb-vscode)](#ccrust-via-lldb-vscode)
