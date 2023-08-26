@@ -490,7 +490,7 @@ dap.configurations.dart = {
 }
 
 ```
-In case you wanna use it for pure dart, pass `dart` instead of `flutter` to args.
+Note that your SDK installation directory might be different.
 
 ## Haskell
 
