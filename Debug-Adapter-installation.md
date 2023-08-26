@@ -469,7 +469,7 @@ dap.configurations.ruby = {
 
 
 ## Dart
-Install the mason package `dart-debug-adapter`. Note that your SDK installation directory might be different.
+Install the mason package `dart-debug-adapter`. Note that your SDK path might be different.
 
 ```lua
 -- Dart / Flutter
