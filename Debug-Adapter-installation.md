@@ -472,25 +472,25 @@ dap.configurations.ruby = {
 Install the mason package `dart-debug-adapter`
 
 ```lua
-  dap.adapters.dart = {
-    type = "executable",
-    command = "node",
-    args = { vim.fn.stdpath('data')..'/mason/bin/dart-debug-adapter', "flutter"}
+dap.adapters.dart = {
+  type = 'executable',
+  command = vim.fn.stdpath('data')..'/mason/bin/dart-debug-adapter',
+  args = { 'flutter' }
+}
+dap.configurations.dart = {
+  {
+    type = "dart",
+    request = "launch",
+    name = "Launch flutter",
+    dartSdkPath = "/opt/flutter/bin/cache/dart-sdk/",
+    flutterSdkPath = "/opt/flutter",
+    program = "${workspaceFolder}/lib/main.dart",
+    cwd = "${workspaceFolder}",
   }
-  dap.configurations.dart = {
-    {
-      type = "dart",
-      request = "launch",
-      name = "Launch flutter",
-      dartSdkPath = os.getenv('HOME').."/flutter/bin/cache/dart-sdk/",
-      flutterSdkPath = os.getenv('HOME').."/flutter",
-      program = "${workspaceFolder}/lib/main.dart",
-      cwd = "${workspaceFolder}",
-    }
-  }
+}
 
 ```
-
+In case you wanna use it for pure dart, pass `dart` instead of `flutter` to args.
 
 ## Haskell
 
