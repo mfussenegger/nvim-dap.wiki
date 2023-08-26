@@ -490,7 +490,7 @@ dap.configurations.dart = {
 }
 
 ```
-Note that your SDK installation directory might be different.
+Note that your SDK installation directory might be different. If you need to debug pure dart, use `args = { 'dart' }`.
 
 ## Haskell
 
