@@ -469,32 +469,49 @@ dap.configurations.ruby = {
 
 
 ## Dart
-Install the mason package `dart-debug-adapter`
+Install the mason package `dart-debug-adapter`. Note that your SDK installation directory might be different.
 
 ```lua
+-- Dart / Flutter
 dap.adapters.dart = {
   type = 'executable',
   command = vim.fn.stdpath('data')..'/mason/bin/dart-debug-adapter',
-  args = { 'flutter' }
+  args = {'dart'}
+}
+dap.adapters.flutter = {
+  type = 'executable',
+  command = vim.fn.stdpath('data')..'/mason/bin/dart-debug-adapter',
+  args = {'flutter'}
 }
 dap.configurations.dart = {
   {
     type = "dart",
     request = "launch",
+    name = "Launch dart",
+    dartSdkPath = "/opt/flutter/bin/cache/dart-sdk/", -- ensure this is correct
+    flutterSdkPath = "/opt/flutter",                  -- ensure this is correct
+    program = "${workspaceFolder}/lib/main.dart",     -- ensure this is correct
+    cwd = "${workspaceFolder}",
+  },
+  {
+    type = "dart",
+    request = "launch",
     name = "Launch flutter",
-    dartSdkPath = "/opt/flutter/bin/cache/dart-sdk/",
-    flutterSdkPath = "/opt/flutter",
-    program = "${workspaceFolder}/lib/main.dart",
+    dartSdkPath = "/opt/flutter/bin/cache/dart-sdk/", -- ensure this is correct
+    flutterSdkPath = "/opt/flutter",                  -- ensure this is correct
+    program = "${workspaceFolder}/lib/main.dart",     -- ensure this is correct
     cwd = "${workspaceFolder}",
   }
 }
-
 ```
-Note that your SDK installation directory might be different. If nothing hapens when you run `:DapContinue` make sure
 
-* You've `:cd` the root dir of the project (where pubspec.yaml is).
-* If still fails, check `:DapShowLog`. Make sure the project is valid by running `flutter create .` on a clean environment.
+If nothing hapens when you run `:DapContinue` make sure
 
+* You've `:cd` the root dir of the project (normally your program code is in `/lib`, run DAP a directory above from there, that's the root).
+* If still fails, check `:DapShowLog`. 
+* If you are using flutter, make sure the project is valid by running `flutter create .` on a clean environment.
+
+You can
 ## Haskell
 
 - Install [haskell-debug-adapter][2]
