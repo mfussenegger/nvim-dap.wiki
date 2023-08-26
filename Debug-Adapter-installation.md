@@ -492,8 +492,8 @@ dap.configurations.dart = {
 ```
 Note that your SDK installation directory might be different. If nothing hapens when you run `:DapContinue` make sure
 
-* The working directory is set to the root of the project (where pubspec.yaml is) using `:cd`.
-* If still fails, check `:DapShowLog`. Make sure the project is correct by running `flutter create .` on a clean environment.
+* You've `:cd` the root dir of the project (where pubspec.yaml is).
+* If still fails, check `:DapShowLog`. Make sure the project is valid by running `flutter create .` on a clean environment.
 
 ## Haskell
 
