@@ -507,7 +507,7 @@ dap.configurations.dart = {
 
 If nothing hapens when you run `:DapContinue`, make sure:
 
-* You've `:cd` the root dir of the project (normally your program code is in `/lib`, run DAP a directory above from there, that's the root).
+* You've `:cd` the root dir of the project (normally your program code is in `/lib`. Run DAP a directory above from there, that's the root).
 * If still fails, check `:DapShowLog`. 
 * If you are using flutter, make sure the project is valid by running `flutter create .` on a clean environment.
 ## Haskell
