@@ -786,6 +786,34 @@ Supported configuration options for PHP can be found under *Supported launch.jso
 
 ## Perl
 
+### vscode-perl-debug
+
+First, install [vscode-perl-debug](https://github.com/Nihilus118/vscode-perl-debug). It can be installed via [mason](https://github.com/williamboman/mason.nvim).
+
+Add the adapter configuration:
+```lua
+local dap = require 'dap'
+dap.adapters.perl = {
+  type = 'executable',
+  -- if you used mason the following will work, otherwise use the complete path to the installation
+  command = vim.env.MASON .. '/bin/perl-debug-adapter',  
+  args = {},
+} 
+
+dap.configurations.perl = {
+    {
+       type = 'perl',
+       request = 'launch',
+       name = 'Launch Perl',
+       program = '${workspaceFolder}/${relativeFile}',
+    }
+}
+-- this is optional but can be helpful when starting out
+dap.set_log_level 'TRACE'
+```
+
+### Perl::LanguageServer
+
 Install Perl::LanguageServer from cpan, e.g. via `cpanm Perl::LanguageServer`.
 
 You have to run the lsp in the background via: `perl -MPerl::LanguageServer -e "Perl::LanguageServer::run" -- --port 27011 --version "2.5.0"`
