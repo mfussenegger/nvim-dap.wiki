@@ -788,14 +788,13 @@ Supported configuration options for PHP can be found under *Supported launch.jso
 
 ### vscode-perl-debug
 
-First, install [vscode-perl-debug](https://github.com/Nihilus118/vscode-perl-debug). It can be installed via [mason](https://github.com/williamboman/mason.nvim).
+First, install [vscode-perl-debug](https://github.com/Nihilus118/vscode-perl-debug) via [mason](https://github.com/williamboman/mason.nvim).
 
 Add the adapter configuration:
 ```lua
 local dap = require 'dap'
 dap.adapters.perl = {
   type = 'executable',
-  -- if you used mason the following will work, otherwise use the complete path to the installation
   command = vim.env.MASON .. '/bin/perl-debug-adapter',  
   args = {},
 } 
