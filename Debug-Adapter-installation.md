@@ -815,7 +815,7 @@ dap.set_log_level 'TRACE'
 
 Install Perl::LanguageServer from cpan, e.g. via `cpanm Perl::LanguageServer`.
 
-You have to run the lsp in the background via: `perl -MPerl::LanguageServer -e "Perl::LanguageServer::run" -- --port 27011 --version "2.5.0"`
+You have to run the lsp in the background via: `perl -MPerl::LanguageServer -e "Perl::LanguageServer::run" -- --port 27011`, where `27011` is an arbitrary port that has to be open.
 
 Add the adapter configuration:
 ```lua
@@ -837,8 +837,6 @@ dap.configurations.perl = {
     }
 }
 ```
-
-Port 27011 is just an arbitrary port which has to be open.
 
 There is an issue with the hover() method because the "$", "@" and "%" signs are not handled properly per default. You can fix it by adding them to iskeyword:
 
