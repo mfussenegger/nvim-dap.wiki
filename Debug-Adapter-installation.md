@@ -2,6 +2,7 @@
 
 - [.NET (csharp, fsharp)](#dotnet)
 - [Bash via bashdb](#bash)
+- [C/C++/Rust (via gdb native)](#ccrust-via-gdb)
 - [C/C++/Rust (via codelldb)](#ccrust-via-codelldb)
 - [C/C++/Rust (via lldb-vscode)](#ccrust-via-lldb-vscode)
 - [C/C++/Rust (via vscode-cpptools)](#ccrust-via-vscode-cpptools)
@@ -117,6 +118,38 @@ dap.configurations.python = {
 You can refer to the virtualenv environment variable with
 ```shell
 command = os.getenv("VIRTUAL_ENV") .. "/bin/python"
+```
+
+## C/C++/Rust (via gdb)
+
+Requires gdb 14.0+
+
+Adapter:
+
+```lua
+local dap = require("dap")
+dap.adapters.gdb = {
+  type = "executable",
+  command = "gdb",
+  args = { "-i", "dap" }
+}
+```
+
+Sample configuration:
+
+```lua
+local dap = require("dap")
+dap.configurations.c = {
+  {
+    name = "Launch",
+    type = "gdb",
+    request = "launch",
+    program = function()
+      return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
+    end,
+    cwd = "${workspaceFolder}",
+  },
+}
 ```
 
 ## C/C++/Rust (via [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools))
