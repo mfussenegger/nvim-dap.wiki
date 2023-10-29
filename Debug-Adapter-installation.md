@@ -967,6 +967,8 @@ dap.configurations.cs = {
 }
 ```
 
+For Windows, `set noshellslash` might be required in order for netcoredbg to find source references for breakpoints.
+
 ## Unity
 
 Install [vscode-unity-debug](https://github.com/Unity-Technologies/vscode-unity-debug)
