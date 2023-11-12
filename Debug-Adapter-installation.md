@@ -162,7 +162,9 @@ See [C/C++/Rust (codelldb)](https://github.com/mfussenegger/nvim-dap/wiki/C-C---
 
 ## C/C++/Rust (via lldb-vscode)
 
-Modern LLDB installations come with a binary called `lldb-vscode` (or `lldb-vscode-11`).
+NOTE: `lldb-vscode` has been renamed to `lldb-dap`.
+
+Modern LLDB installations come with a binary called `lldb-vscode` (or `lldb-vscode-11`). 
 For the following to work, make sure the binaries `lldb-vscode` depends on (`llvm-symbolizer`) are in your `PATH`.
 
 Adapter:
@@ -206,9 +208,16 @@ dap.configurations.cpp = {
     -- runInTerminal = false,
   },
 }
+```
 
--- If you want to use this for Rust and C, add something like this:
+You can find more configurations options here:
 
+- https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-dap#configuration
+- https://github.com/llvm/llvm-project/blob/main/lldb/tools/lldb-dap/package.json
+
+
+If you want to use this for Rust and C, add something like this:
+```
 dap.configurations.c = dap.configurations.cpp
 dap.configurations.rust = dap.configurations.cpp
 ```
@@ -246,11 +255,6 @@ If you want to be able to attach to running processes, add another configuration
 
 - https://github.com/mfussenegger/nvim-dap/wiki/Cookbook#pick-a-process
 
-
-You can find more configurations options here:
-
-- https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-vscode#configurations
-- https://github.com/llvm/llvm-project/blob/release/11.x/lldb/tools/lldb-vscode/package.json
 
 
 ### Environment variables
