@@ -512,21 +512,21 @@ Install the mason package `dart-debug-adapter`. Note that your SDK path might be
 -- Dart / Flutter
 dap.adapters.dart = {
   type = 'executable',
-  command = vim.fn.stdpath('data')..'/mason/bin/dart-debug-adapter',
-  args = {'dart'}
+  command = 'dart',
+  args = {'debug_adapter'}
 }
 dap.adapters.flutter = {
   type = 'executable',
-  command = vim.fn.stdpath('data')..'/mason/bin/dart-debug-adapter',
-  args = {'flutter'}
+  command = 'flutter',
+  args = {'debug_adapter'}
 }
 dap.configurations.dart = {
   {
     type = "dart",
     request = "launch",
     name = "Launch dart",
-    dartSdkPath = "/opt/flutter/bin/cache/dart-sdk/", -- ensure this is correct
-    flutterSdkPath = "/opt/flutter",                  -- ensure this is correct
+    dartSdkPath = "/opt/flutter/bin/cache/dart-sdk/bin/dart", -- ensure this is correct
+    flutterSdkPath = "/opt/flutter/bin/flutter",                  -- ensure this is correct
     program = "${workspaceFolder}/lib/main.dart",     -- ensure this is correct
     cwd = "${workspaceFolder}",
   },
@@ -534,8 +534,8 @@ dap.configurations.dart = {
     type = "flutter",
     request = "launch",
     name = "Launch flutter",
-    dartSdkPath = "/opt/flutter/bin/cache/dart-sdk/", -- ensure this is correct
-    flutterSdkPath = "/opt/flutter",                  -- ensure this is correct
+    dartSdkPath = "/opt/flutter/bin/cache/dart-sdk/bin/dart", -- ensure this is correct
+    flutterSdkPath = "/opt/flutter/bin/flutter",             -- ensure this is correct
     program = "${workspaceFolder}/lib/main.dart",     -- ensure this is correct
     cwd = "${workspaceFolder}",
   }
