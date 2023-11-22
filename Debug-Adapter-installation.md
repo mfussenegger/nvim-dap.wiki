@@ -2,6 +2,7 @@
 
 - [.NET (csharp, fsharp)](#dotnet)
 - [Bash via bashdb](#bash)
+- [Brightscript](#brightscript)
 - [C/C++/Rust (via gdb native)](#ccrust-via-gdb)
 - [C/C++/Rust (via codelldb)](#ccrust-via-codelldb)
 - [C/C++/Rust (via lldb-vscode)](#ccrust-via-lldb-vscode)
@@ -118,6 +119,49 @@ dap.configurations.python = {
 You can refer to the virtualenv environment variable with
 ```shell
 command = os.getenv("VIRTUAL_ENV") .. "/bin/python"
+```
+
+## Brightscript
+### Setup steps
+1. Install the [roku-debug](https://github.com/rokucommunity/roku-debug/) node package. See the bot comment [here](https://github.com/rokucommunity/roku-debug/pull/173#issuecomment-1813207190) for an example of how to install.
+2. Install [node](https://nodejs.org/en/download) and [npx](https://www.npmjs.com/package/npx)
+3. Set the `ROKU_DEV_TARGET` and `DEVPASSWORD` environment variables to the IP address and password of your Roku device
+
+Example adapter
+```lua
+local dap = require('dap')
+dap.adapters.brightscript = {
+   type = 'executable',
+   command = 'npx',
+   args = { 'roku-debug', '--dap' },
+}
+```
+
+Example configuration
+```lua
+dap.configurations.brs = {
+   {
+      type = 'brightscript',
+      request = 'launch',
+      name = "Debug app",
+      rootDir = "${workspaceFolder}",
+      files = {
+         "manifest",
+         "source/**/*.*",
+         "components/**/*.*",
+         "images/**/*.*",
+         "locale/**/*.*"
+      },
+      host = "${env:ROKU_DEV_TARGET}",
+      remotePort = 8060,
+      password = "${env:DEVPASSWORD}",
+      outDir = "${workspaceFolder}/out/",
+      enableDebugProtocol = true,
+      fileLogging = false,
+      enableVariablesPanel = true,
+      logLevel = "off"
+   },
+}
 ```
 
 ## C/C++/Rust (via gdb)
