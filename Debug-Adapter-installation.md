@@ -1,6 +1,7 @@
 ### Contents
 
 - [.NET (csharp, fsharp)](#dotnet)
+- [Ansible](#ansible)
 - [Bash via bashdb](#bash)
 - [Brightscript](#brightscript)
 - [C/C++/Rust (via gdb native)](#ccrust-via-gdb)
@@ -41,6 +42,43 @@ EOF
 
 See `:help lua-commands`
 
+
+## Ansible
+
+- Install [ansibug](https://github.com/jborean93/ansibug)
+    - `python -m pip install ansibug` (If installed in a virtualenv, `ansible` must be available in the same virtualenv)
+- Configure an adapter:
+
+```lua
+local dap = require("dap")
+dap.adapters.ansible = {
+  type = "executable",
+  command = "python", -- or "/path/to/virtualenv/bin/python",
+  args = { "-m", "ansibug", "dap" },
+}
+```
+
+Add a configuration like:
+
+```lua
+local ansibug_configurations = {
+  {
+    type = "ansible",
+    request = "launch",
+    name = "Debug playbook",
+    playbook = "${file}"
+  },
+}
+
+dap.configurations["yaml.ansible"] = ansibug_configurations
+
+-- You may need to replace "yaml.ansible" with the filetype you use for ansible playbooks
+-- "yaml.ansible" depends on a `ftdetect/ansible.vim` plugin with:
+--      au BufRead,BufNewFile */playbooks/*.yml setlocal ft=yaml.ansible
+--      au BufRead,BufNewFile */playbooks/*.yaml setlocal ft=yaml.ansible
+```
+
+See `Debug Configurations` under [ansibug](https://jborean93.github.io/ansibug/) for all available options.
 
 ## Python
 
