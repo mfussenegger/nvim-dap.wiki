@@ -19,6 +19,7 @@
 - [Javascript/Deno](#javascript-deno)
 - [Javascript/Firefox](#javascript-firefox)
 - [Javascript/Node](#javascript)
+- [Kotlin](#kotlin)
 - [Lua](#lua)
 - [Mockdebug](#mockdebug)
 - [Neovim Lua](#neovim-lua)
@@ -967,6 +968,46 @@ vim.opt.iskeyword:append({"$", "@-@", "%"})
 
 Possible via [nvim-metals](https://github.com/scalameta/nvim-metals)
 
+## Kotlin
+Install [kotlin-debug-adaptor](https://github.com/fwcd/kotlin-debug-adapter)
+
+Add the following to config
+```lua
+dap.adapters.kotlin = {
+    type = "executable",
+    command = "kotlin-debug-adapter",
+    options = { auto_continue_if_many_stopped = false },
+}
+
+dap.configurations.kotlin = {
+    {
+        type = "kotlin",
+        request = "launch",
+        name = "This file",
+        -- may differ, when in doubt, whatever your project structure may be,
+        -- it has to correspond to the class file located at `build/classes/`
+        -- and of course you have to build before you debug
+        mainClass = function()
+            local root = vim.fs.find("src", { path = vim.uv.cwd(), upward = true, stop = vim.env.HOME })[1] or ""
+            local fname = vim.api.nvim_buf_get_name(0)
+            -- src/main/kotlin/websearch/Main.kt -> websearch.MainKt
+            return fname:gsub(root, ""):gsub("main/kotlin/", ""):gsub(".kt", "Kt"):gsub("/", "."):sub(2, -1)
+        end,
+        projectRoot = "${workspaceFolder}",
+        jsonLogFile = "",
+        enableJsonLogging = false,
+    },
+    {
+        type = "kotlin",
+        request = "launch",
+        name = "All tests",
+        mainClass = "org.junit.platform.console.ConsoleLauncher --scan-class-path",
+        projectRoot = "${workspaceFolder}",
+        jsonLogFile = "",
+        enableJsonLogging = false,
+    },
+}
+```
 
 ## Lua
 
