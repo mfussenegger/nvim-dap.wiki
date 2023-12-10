@@ -996,16 +996,7 @@ dap.configurations.kotlin = {
         projectRoot = "${workspaceFolder}",
         jsonLogFile = "",
         enableJsonLogging = false,
-    },
-    {
-        type = "kotlin",
-        request = "launch",
-        name = "All tests",
-        mainClass = "org.junit.platform.console.ConsoleLauncher --scan-class-path",
-        projectRoot = "${workspaceFolder}",
-        jsonLogFile = "",
-        enableJsonLogging = false,
-    },
+    }
 }
 ```
 
