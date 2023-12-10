@@ -996,7 +996,22 @@ dap.configurations.kotlin = {
         projectRoot = "${workspaceFolder}",
         jsonLogFile = "",
         enableJsonLogging = false,
-    }
+    },
+    {
+        -- Use this for unit tests
+        -- First, run 
+        -- ./gradlew --info cleanTest test --debug-jvm
+        -- then attach the debugger to it
+        type = "kotlin",
+        request = "attach",
+        name = "Attach to debugging session",
+        port = 5005,
+        args = {},
+        projectRoot = vim.fn.getcwd,
+        hostName = "localhost",
+        timeout = 2000,
+    },
+
 }
 ```
 
