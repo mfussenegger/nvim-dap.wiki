@@ -666,7 +666,7 @@ dap.configurations.haskell = {
 
 ### vscode-js-debug
 
-The is a language specific extension [nvim-dap-vscode-js][dap-vscode-js] which provides the adapter definition and configurations. See the documentation on that repo for installation instructions.
+There is a language specific extension [nvim-dap-vscode-js][dap-vscode-js] which provides the adapter definition and configurations. See the documentation on that repo for installation instructions.
 
 
 A Manual setup looks like this:
