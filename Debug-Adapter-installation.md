@@ -906,18 +906,25 @@ Supported configuration options for PHP can be found under *Supported launch.jso
 
 ## Perl
 
-### vscode-perl-debug
+### perl-debug-adapter
 
-First, install [vscode-perl-debug](https://github.com/Nihilus118/vscode-perl-debug) via [mason](https://github.com/williamboman/mason.nvim).
+First, install [perl-debug-adapter](https://github.com/Nihilus118/perl-debug-adapter) via one of the following methods:
+
+- [mason.nvim](https://github.com/williamboman/mason.nvim)
+- [AUR](https://aur.archlinux.org/packages/perl-debug-adapter)
 
 Add the adapter configuration:
 ```lua
 local dap = require 'dap'
 dap.adapters.perl = {
   type = 'executable',
-  command = vim.env.MASON .. '/bin/perl-debug-adapter',  
+  -- Path to perl-debug-adapter - will be different based on the installation method
+  -- mason.nvim
+  command = vim.env.MASON .. '/bin/perl-debug-adapter',
+  -- AUR (or if perl-debug-adapter is in PATH)
+  -- command = 'perl-debug-adapter',
   args = {},
-} 
+}
 
 dap.configurations.perl = {
     {
