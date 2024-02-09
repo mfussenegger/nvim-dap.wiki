@@ -1218,6 +1218,8 @@ README for a description of the configuration properties.
 
 # Bash
 
+Make sure you have [nodejs](https://nodejs.org/en) installed. Otherwise, starting the debugger will exit with `127`.
+
 Add the adapter configuration :
 ```lua
 dap.adapters.bashdb = {
