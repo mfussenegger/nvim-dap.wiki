@@ -1081,6 +1081,8 @@ Install [netcoredbg](https://github.com/Samsung/netcoredbg), either via:
  - Downloading it from the release page and extracting it to a folder
  - Building from source by following the instructions in the netcoredbg repo.
 
+Note: On macOS arm64, you must compile the binaries yourself
+
 
 Add the adapter configuration:
 
@@ -1106,7 +1108,10 @@ dap.configurations.cs = {
     end,
   },
 }
+
 ```
+Alternatively for macOS arm64, you can use this plugin: [netcoredbg-macOS-arm64.nvim](https://github.com/Cliffback/netcoredbg-macOS-arm64.nvim)
+
 
 For Windows, `set noshellslash` might be required in order for netcoredbg to find source references for breakpoints.
 
