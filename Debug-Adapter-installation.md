@@ -1073,6 +1073,7 @@ See [Debugging Lua in Neovim](https://zignar.net/2023/06/10/debugging-lua-in-neo
 
 Possible via [one-small-step-for-vimkind][4]
 
+
 ## OCaml earlybird
 
 1. Install [earlybird](https://github.com/hackwaly/ocamlearlybird/tree/master) with `opam install earlybird`
@@ -1082,33 +1083,38 @@ Possible via [one-small-step-for-vimkind][4]
 (tests
  (names test)
  (modes byte exe)
- (libraries pars_comb alcotest fmt))
+ (libraries alcotest))
 ```
+
 Example adapter setup
+
 ```lua
-    dap.adapters.ocamlearlybird = {
-      type = 'executable',
-      command = 'ocamlearlybird',
-      args = { 'debug' }
-    }
+dap.adapters.ocamlearlybird = {
+  type = 'executable',
+  command = 'ocamlearlybird',
+  args = { 'debug' }
+}
 ```
+
 Example configs
+
 ```lua
-    dap.configurations.ocaml = {
-      {
-        name = 'OCaml Debug test.bc',
-        type = 'ocamlearlybird',
-        request = 'launch',
-        program = '${workspaceFolder}/_build/default/test/test.bc',
-      },
-      {
-        name = 'OCaml Debug main.bc',
-        type = 'ocamlearlybird',
-        request = 'launch',
-        program = '${workspaceFolder}/_build/default/bin/main.bc',
-      },
-    }
+dap.configurations.ocaml = {
+  {
+    name = 'OCaml Debug test.bc',
+    type = 'ocamlearlybird',
+    request = 'launch',
+    program = '${workspaceFolder}/_build/default/test/test.bc',
+  },
+  {
+    name = 'OCaml Debug main.bc',
+    type = 'ocamlearlybird',
+    request = 'launch',
+    program = '${workspaceFolder}/_build/default/bin/main.bc',
+  },
+}
 ```
+
 
 ## Dotnet
 
