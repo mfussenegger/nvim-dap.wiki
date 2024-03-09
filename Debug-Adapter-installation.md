@@ -23,6 +23,7 @@
 - [Lua](#lua)
 - [Mockdebug](#mockdebug)
 - [Neovim Lua](#neovim-lua)
+- [OCaml earlybird](#ocaml-earlybird)
 - [PHP](#php)
 - [Perl](#perl)
 - [Python](#python)
@@ -1072,6 +1073,42 @@ See [Debugging Lua in Neovim](https://zignar.net/2023/06/10/debugging-lua-in-neo
 
 Possible via [one-small-step-for-vimkind][4]
 
+## OCaml earlybird
+
+1. Install [earlybird](https://github.com/hackwaly/ocamlearlybird/tree/master) with `opam install earlybird`
+1. Change to `(lang dune 3.7)` or above and add `(map_workspace_root false)` to your `dune-project`. See [dune documentation](https://dune.readthedocs.io/en/stable/dune-files.html#map-workspace-root) for more information.
+1. Build binary executable for debugging by adding `(modes byte exe)` to the dune stanza e.g. for tests
+```dune
+(tests
+ (names test)
+ (modes byte exe)
+ (libraries pars_comb alcotest fmt))
+```
+Example adapter setup
+```lua
+    dap.adapters.ocamlearlybird = {
+      type = 'executable',
+      command = 'ocamlearlybird',
+      args = { 'debug' }
+    }
+```
+Example configs
+```lua
+    dap.configurations.ocaml = {
+      {
+        name = 'OCaml Debug test.bc',
+        type = 'ocamlearlybird',
+        request = 'launch',
+        program = '${workspaceFolder}/_build/default/test/test.bc',
+      },
+      {
+        name = 'OCaml Debug main.bc',
+        type = 'ocamlearlybird',
+        request = 'launch',
+        program = '${workspaceFolder}/_build/default/bin/main.bc',
+      },
+    }
+```
 
 ## Dotnet
 
