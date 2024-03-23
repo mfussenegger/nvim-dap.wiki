@@ -26,6 +26,7 @@
 - [OCaml earlybird](#ocaml-earlybird)
 - [PHP](#php)
 - [Perl](#perl)
+- [PowerShell](https://github.com/Willem-J-an/nvim-dap-powershell)
 - [Python](#python)
 - [Ruby](#ruby)
 - [Scala](#scala)
