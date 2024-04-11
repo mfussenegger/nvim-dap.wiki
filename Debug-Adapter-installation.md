@@ -1257,7 +1257,6 @@ dap.configurations.gdscript = {
     request = "launch",
     name = "Launch scene",
     project = "${workspaceFolder}",
-    launch_scene = true,
   }
 }
 ```
