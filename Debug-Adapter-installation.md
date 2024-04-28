@@ -475,6 +475,8 @@ dap.adapters.delve = {
   executable = {
     command = 'dlv',
     args = {'dap', '-l', '127.0.0.1:${port}'},
+    -- add this if on windows, otherwise server won't open successfully
+    -- detached = false
   }
 }
 
