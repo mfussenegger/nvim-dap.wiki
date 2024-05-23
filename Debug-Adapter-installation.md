@@ -1252,6 +1252,9 @@ then find **Debug Adapter** under **Network**:
 
 ![image](https://user-images.githubusercontent.com/38700/186951662-8a9e340a-498a-48f9-931d-dae0bffe67bd.png)
 
+The **Debug with External Editor** checkbox in the Script view must be checked. Go to **Debug** -> **Debug with External Editor**
+
+![image](https://github.com/mfussenegger/nvim-dap/assets/12729238/7d19819b-ea4b-4426-a724-c26968caeeda)
 
 
 Configuration:
