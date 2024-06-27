@@ -492,7 +492,7 @@ Add the adapter and configuration:
   - or via package manager (`pacman -S delve`)
 - Install [vscode-go](https://github.com/golang/vscode-go)
   - `git clone https://github.com/golang/vscode-go`
-  - `cd vscode-go`
+  - `cd vscode-go/extension`
   - `npm install`
   - `npm run compile`
 
@@ -503,7 +503,7 @@ Add the adapter and configuration:
 dap.adapters.go = {
   type = 'executable';
   command = 'node';
-  args = {os.getenv('HOME') .. '/dev/golang/vscode-go/dist/debugAdapter.js'};
+  args = {os.getenv('HOME') .. '/dev/golang/vscode-go/extension/dist/debugAdapter.js'};
 }
 dap.configurations.go = {
   {
