@@ -240,6 +240,7 @@ dap.configurations.c = {
 ```
 
 ## C/C++/Rust (via [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools))
+NOTE: recomended for dap ui users 
 
 Moved to [C/C++/Rust (cpptools)](https://github.com/mfussenegger/nvim-dap/wiki/C-C---Rust-(gdb-via--vscode-cpptools))
 
