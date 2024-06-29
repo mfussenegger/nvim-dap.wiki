@@ -6,7 +6,7 @@ Configuration examples are in Lua. See `:help lua-commands` if your Neovim setup
 
 Install [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools):
 
-- Download the [VS Code extension](https://github.com/microsoft/vscode-cpptools/releases).
+- Download the [VS Code extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools).
 - Unpack it. `.vsix` is a zip file and you can use `unzip` to extract the contents.
 - Ensure `extension/debugAdapters/bin/OpenDebugAD7` is executable.
 
