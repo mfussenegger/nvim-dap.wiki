@@ -20,6 +20,7 @@
 - [nvim-dap-vscode-js][dap-vscode-js] - An extension providing configurations for the [official vscode js debugger][vscode-js-debug], which runs javascript/typescript (both in-browser and node.js)
 - [haskell-tools.nvim][haskell-tools] - Haskell tools for neovim. Can discover [haskell-debug-adapter][haskell-debug-adapter] launch configurations for cabal and stack projects.
 - [deno.nvim][deno.nvim] - A plugin to improve deno experience in neovim 
+- [ctest-telescope.nvim][ctest-telescope.nvim] - An extension to easily fuzzy-find and debug C++ tests
 
 ## Polyglot language extensions
 
@@ -48,3 +49,4 @@
 [haskell-debug-adapter]: https://github.com/phoityne/haskell-debug-adapter
 [deno.nvim]: https://github.com/sigmaSd/deno-nvim
 [nvim-dap-repl-highlights]: https://github.com/LiadOz/nvim-dap-repl-highlights
+[ctest-telescope.nvim]: https://github.com/SGauvin/ctest-telescope.nvim
