@@ -658,20 +658,9 @@ dap.configurations.ruby = {
 
 
 ## Dart
-Install the mason package `dart-debug-adapter`. Note that your SDK path might be different.
+Note that your SDK path might be different. `fvm` users will also need to provide the correct path.
 
 ```lua
--- Dart / Flutter
-dap.adapters.dart = {
-  type = 'executable',
-  command = 'dart',
-  args = {'debug_adapter'}
-}
-dap.adapters.flutter = {
-  type = 'executable',
-  command = 'flutter',
-  args = {'debug_adapter'}
-}
 dap.configurations.dart = {
   {
     type = "dart",
@@ -691,6 +680,46 @@ dap.configurations.dart = {
     program = "${workspaceFolder}/lib/main.dart",     -- ensure this is correct
     cwd = "${workspaceFolder}",
   }
+}
+```
+
+For the debug adapter, you have two options:
+- Install the mason package `dart-debug-adapter`
+- Use the Dart CLI's built-in adapter: `dart debug_adapter` (recommended)
+
+```lua
+-- Dart CLI adapter (recommended)
+dap.adapters.dart = {
+  type = 'executable',
+  command = 'dart',    -- if you're using fvm, you'll need to provide the full path to dart (dart.exe for windows users), or you could prepend the fvm command
+  args = { 'debug_adapter' },
+  -- windows users will need to set 'detached' to false
+  options = { 
+    detached = false,
+  }
+}
+dap.adapters.flutter = {
+  type = 'executable',
+  command = 'flutter',   -- if you're using fvm, you'll need to provide the full path to flutter (flutter.bat for windows users), or you could prepend the fvm command
+  args = { 'debug_adapter' },
+  -- windows users will need to set 'detached' to false
+  options = { 
+    detached = false,
+  }
+}
+```
+
+```lua
+-- Node based adapter (Legacy)
+dap.adapters.dart = {
+  type = 'executable',
+  command = vim.fn.stdpath('data')..'/mason/bin/dart-debug-adapter',    -- dart-debug-adapter.cmd for windows users
+  args = { 'dart' }
+}
+dap.adapters.flutter = {
+  type = 'executable',
+  command = vim.fn.stdpath('data')..'/mason/bin/dart-debug-adapter',    -- dart-debug-adapter.cmd for windows users
+  args = { 'flutter' }
 }
 ```
 
