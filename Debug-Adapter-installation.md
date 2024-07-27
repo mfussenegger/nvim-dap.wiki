@@ -1297,7 +1297,7 @@ Add the adapter configuration:
 
 dap.adapters.mix_task = {
   type = 'executable',
-  command = '/path/to/elixir-ls/debugger.sh', -- debugger.bat for windows
+  command = '/path/to/elixir-ls/debug_adapter.sh', -- debug_adapter.bat for windows
   args = {}
 }
 ```
