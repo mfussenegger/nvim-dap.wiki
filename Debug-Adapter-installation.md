@@ -217,7 +217,7 @@ local dap = require("dap")
 dap.adapters.gdb = {
   type = "executable",
   command = "gdb",
-  args = { "-i", "dap" }
+  args = { '--interpreter=dap', "--eval-command", "set print pretty on" }
 }
 ```
 
@@ -259,10 +259,12 @@ dap.configurations.c = {
     end,
     cwd = '${workspaceFolder}'
   },
-
 }
 ```
-Note that to attach, you might need privileges. For Linux, see for example how to use [Yama](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html).
+Notes:
+
+* To attach, you might need privileges. For Linux, see for example how to use [Yama](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html).
+* To pass some setup to gdb, use `--eval-command` or `--init-eval-command` in `args` list of the adapter, as in the example above (can be used multiple times).
 
 ## C/C++/Rust (via [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools))
 NOTE: recomended for dap ui users 
