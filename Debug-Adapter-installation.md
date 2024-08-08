@@ -236,8 +236,33 @@ dap.configurations.c = {
     cwd = "${workspaceFolder}",
     stopAtBeginningOfMainSubprogram = false,
   },
+  {
+    name = "Select and attach to process",
+    type = "gdb",
+    request = "attach",
+    program = function()
+       return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
+    end,
+    pid = function()
+       local name = vim.fn.input('Executable name (filter): ')
+       return require("dap.utils").pick_process({ filter = name })
+    end,
+    cwd = '${workspaceFolder}'
+  },
+  {
+    name = 'Attach to gdbserver :1234',
+    type = 'gdb',
+    request = 'attach',
+    target = 'localhost:1234',
+    program = function()
+       return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/', 'file')
+    end,
+    cwd = '${workspaceFolder}'
+  },
+
 }
 ```
+Note that to attach, you might need privileges. For Linux, see for example how to use [Yama](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html).
 
 ## C/C++/Rust (via [vscode-cpptools](https://github.com/Microsoft/vscode-cpptools))
 NOTE: recomended for dap ui users 
