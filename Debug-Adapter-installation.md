@@ -560,16 +560,26 @@ Once delve is installed you can use [nvim-dap-go](https://github.com/leoluz/nvim
 If you prefer to provide your own configuration, you will need to setup the `dap.adapters.go` and the `dap.configurations.go` like:
 
 ```lua
-dap.adapters.delve = {
-  type = 'server',
-  port = '${port}',
-  executable = {
-    command = 'dlv',
-    args = {'dap', '-l', '127.0.0.1:${port}'},
-    -- add this if on windows, otherwise server won't open successfully
-    -- detached = false
-  }
-}
+dap.adapters.delve = function(callback, config)
+    if config.mode == 'remote' and config.request == 'attach' then
+        callback({
+            type = 'server',
+            host = config.host or '127.0.0.1',
+            port = config.port or '38697'
+        })
+    else
+        callback({
+            type = 'server',
+            port = '${port}',
+            executable = {
+                command = 'dlv',
+                args = { 'dap', '-l', '127.0.0.1:${port}', '--log', '--log-output=dap' },
+                detached = vim.fn.has("win32") == 0,
+            }
+        })
+    end
+end
+
 
 -- https://github.com/go-delve/delve/blob/master/Documentation/usage/dlv_dap.md
 dap.configurations.go = {
