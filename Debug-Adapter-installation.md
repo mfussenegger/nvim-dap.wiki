@@ -221,7 +221,11 @@ dap.adapters.gdb = {
 }
 ```
 
-Sample configuration:
+See the [GDB Debug adapter configuration
+docs](https://sourceware.org/gdb/current/onlinedocs/gdb#Debugger-Adapter-Protocol)
+for the configuration options.
+
+Some samples:
 
 ```lua
 local dap = require("dap")
