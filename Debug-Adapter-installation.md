@@ -1212,7 +1212,12 @@ See [Debugging Lua in Neovim](https://zignar.net/2023/06/10/debugging-lua-in-neo
 
 ## Neovim Lua
 
-Possible via [one-small-step-for-vimkind][4]
+- [one-small-step-for-vimkind][4] for debugging with breakpoint support using
+  two nvim instances: One where you set breakpoints and navigate the source.
+  One that is running the code in question.
+
+- [nluarepl][nluarepl] for expression evaluation and logpoint support, no
+  breakpoints. Uses the active instance mainly intended for REPL use.
 
 
 ## OCaml earlybird
@@ -1451,3 +1456,4 @@ dap.configurations.sh = {
 [3]: https://github.com/microsoft/vscode-node-debug2
 [4]: https://github.com/jbyuki/one-small-step-for-vimkind
 [dap-vscode-js]: https://github.com/mxsdev/nvim-dap-vscode-js
+[nluarepl]: https://github.com/mfussenegger/nluarepl
