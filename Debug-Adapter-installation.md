@@ -807,10 +807,10 @@ dap.configurations.haskell = {
 
 A DAP-compatible JavaScript debugger.
 
-Be aware that this package contains 2 debugger executables:
+[vscode-js-debug](https://github.com/mfussenegger/nvim-dap/pull/1405) contains 2 executables:
 
-- `vsDebugServer.js` vscode specific (to make it work with `nvim-dap` is recommended to use [nvim-dap-vscode-js](https://github.com/mxsdev/nvim-dap-vscode-js) plugin which provides the adapter definition and configurations. See the documentation on that repo for installation instructions)
-- `dapDebugServer.js` implemented since [vscode-js-debug v1.77.0](https://github.com/microsoft/vscode-js-debug/pull/1614#issue-1638485878). All examples below that use `dapDebugServer` require you to use this executable instead.
+- `dapDebugServer.js` (recommended) available since [v1.77.0](https://github.com/microsoft/vscode-js-debug/pull/1614#issue-1638485878). All examples below that use `dapDebugServer` require you to use this executable.
+- `vsDebugServer.js` vscode specific (to make it work with `nvim-dap` you can use use [nvim-dap-vscode-js](https://github.com/mxsdev/nvim-dap-vscode-js) but the above variant is recommended)
 
 A Manual setup using the `dapDebugServer` executable looks like this:
 
