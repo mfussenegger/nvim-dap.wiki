@@ -849,6 +849,10 @@ require("dap").configurations.javascript = {
 }
 ```
 
+See the upstream [options](https://github.com/microsoft/vscode-js-debug/blob/main/OPTIONS.md) document and the [configuration attributes](https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_launch-configuration-attributes) page for documentation about the available configuration options.
+
+To configure it for debugging of TypeScript make sure to read the [source map](https://code.visualstudio.com/docs/nodejs/nodejs-debugging#_source-maps) section.
+
 
 ### node-debug2
 
