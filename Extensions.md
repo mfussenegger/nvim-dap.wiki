@@ -17,7 +17,6 @@
 - [jester][jester] - A Neovim plugin to easily run and debug Jest tests
 - [rustaceanvim][rustaceanvim] - Tools for better development in rust using neovim
 - [nvim-dap-ruby][dap-ruby] - An extension providing adapter definition and configurations for [debug.rb][debug.rb]
-- [nvim-dap-vscode-js][dap-vscode-js] - An extension providing configurations for the [official vscode js debugger][vscode-js-debug], which runs javascript/typescript (both in-browser and node.js)
 - [haskell-tools.nvim][haskell-tools] - Haskell tools for neovim. Can discover [haskell-debug-adapter][haskell-debug-adapter] launch configurations for cabal and stack projects.
 - [deno.nvim][deno.nvim] - A plugin to improve deno experience in neovim 
 - [ctest-telescope.nvim][ctest-telescope.nvim] - An extension to easily fuzzy-find and debug C++ tests
@@ -26,6 +25,9 @@
 
 - [neotest][6] - Test runner with nvim-dap support.
 
+## Unmaintained
+
+- [nvim-dap-vscode-js][dap-vscode-js] - An extension providing configurations for the [official vscode js debugger][vscode-js-debug], which runs javascript/typescript (both in-browser and node.js)
 
 [1]: https://github.com/theHamsta/nvim-dap-virtual-text
 [2]: https://github.com/mfussenegger/nvim-dap-python
