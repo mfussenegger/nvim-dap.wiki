@@ -331,7 +331,7 @@ dap.configurations.cpp = {
 
 You can find more configurations options here:
 
-- https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-dap#configuration
+- https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-dap#configuration-settings-reference
 - https://github.com/llvm/llvm-project/blob/main/lldb/tools/lldb-dap/package.json
 
 
