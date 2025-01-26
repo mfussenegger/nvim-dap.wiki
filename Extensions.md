@@ -7,6 +7,8 @@
 - [fzf-lua][fzf-lua] - UI integration for nvim-dap with `fzf`
 - [cmp-dap][cmp-dap] - nvim-cmp source for using DAP completions inside the REPL.
 - [nvim-dap-repl-highlights][nvim-dap-repl-highlights] - Add syntax highlighting to the dap REPL.
+- [nvim-dap-view][nvim-dap-view] - A modern, minimalistic UI for nvim-dap
+
 
 ## Language specific extensions
 
@@ -52,3 +54,4 @@
 [deno.nvim]: https://github.com/sigmaSd/deno-nvim
 [nvim-dap-repl-highlights]: https://github.com/LiadOz/nvim-dap-repl-highlights
 [ctest-telescope.nvim]: https://github.com/SGauvin/ctest-telescope.nvim
+[nvim-dap-view]: https://github.com/igorlfs/nvim-dap-view
