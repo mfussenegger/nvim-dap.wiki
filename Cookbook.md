@@ -52,13 +52,22 @@ end
 
 dap.listeners.after['event_terminated']['me'] = function()
   for _, keymap in pairs(keymap_restore) do
-    api.nvim_buf_set_keymap(
-      keymap.buffer,
+    if keymap.rhs then
+      api.nvim_buf_set_keymap(
+        keymap.buffer,
+        keymap.mode,
+        keymap.lhs,
+        keymap.rhs,
+        { silent = keymap.silent == 1 }
+      )
+    elseif keymap.callback then
+      vim.keymap.set(
       keymap.mode,
       keymap.lhs,
-      keymap.rhs,
-      { silent = keymap.silent == 1 }
-    )
+      keymap.callback,
+      { buffer = keymap.buffer, silent = keymap.silent == 1 }
+      )
+    end
   end
   keymap_restore = {}
 end
