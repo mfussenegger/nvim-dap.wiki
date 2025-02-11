@@ -265,6 +265,7 @@ dap.configurations.c = {
   },
 }
 ```
+
 Notes:
 
 * To attach, you might need privileges. For Linux, see for example how to use [Yama](https://www.kernel.org/doc/html/latest/admin-guide/LSM/Yama.html).
@@ -281,12 +282,13 @@ See [C/C++/Rust (codelldb)](https://github.com/mfussenegger/nvim-dap/wiki/C-C---
 
 ## C/C++/Rust (via lldb-vscode)
 
-NOTE: `lldb-vscode` has been renamed to `lldb-dap`.
+> [!NOTE]
+> `lldb-vscode` has been renamed to `lldb-dap`. You may need to replace `lldb-vscode` with `lldb-dap` below.
 
 Modern LLDB installations come with a binary called `lldb-vscode` (or `lldb-vscode-11`). 
 For the following to work, make sure the binaries `lldb-vscode` depends on (`llvm-symbolizer`) are in your `PATH`.
 
-Adapter:
+### Adapter
 
 ```lua
 local dap = require('dap')
@@ -297,7 +299,7 @@ dap.adapters.lldb = {
 }
 ```
 
-Configurations:
+### Configurations
 
 ```lua
 local dap = require('dap')
@@ -329,19 +331,38 @@ dap.configurations.cpp = {
 }
 ```
 
+### Additional Config
+
 You can find more configurations options here:
 
 - https://github.com/llvm/llvm-project/tree/main/lldb/tools/lldb-dap#configuration-settings-reference
 - https://github.com/llvm/llvm-project/blob/main/lldb/tools/lldb-dap/package.json
 
-
 If you want to use this for Rust and C, add something like this:
-```
+
+```lua
 dap.configurations.c = dap.configurations.cpp
 dap.configurations.rust = dap.configurations.cpp
 ```
 
-You can get rust types by adding:
+### Rust types
+
+You can get rust types by using the `rust-lldb` wrapper script (likely installed alongside rustc, or using rustup):
+
+```lua
+dap.adapters.lldb = {
+  {
+    -- ...
+    command = vim.fn.exepath('rust-lldb'), -- or put the absolute path to `rust-lldb` (e.g. `which rust-lldb`)
+    -- ...
+  }
+}
+```
+
+`rust-lldb` is a POSIX shell script and may not work (or even be installed) on Windows.
+
+You can also configure this manually instead:
+
 ```lua
 dap.configurations.rust = {
   {
@@ -375,9 +396,7 @@ If you want to be able to attach to running processes, add another configuration
 - https://github.com/mfussenegger/nvim-dap/wiki/Cookbook#pick-a-process
 
 
-
 ### Environment variables
-
 
 `lldb-vscode` by default doesn't inherit the environment variables from the parent. If you want to inherit them, add the `env` property definition below to your `configurations` entries.
 
@@ -629,7 +648,6 @@ dlv dap -l 127.0.0.1:38697 --log --log-output="dap"
 
 
 ## Ruby
-
 
 Via [nvim-dap-ruby](https://github.com/suketa/nvim-dap-ruby) or manually:
 
@@ -985,7 +1003,7 @@ dap.configurations.typescriptreact = { -- change to typescript if needed
 }
 ```
 
-note: chrome has to be started with a remote debugging port
+NOTE: chrome has to be started with a remote debugging port
 ```google-chrome-stable --remote-debugging-port=9222```
 
 ## Javascript Firefox
@@ -1123,9 +1141,11 @@ vim.opt.iskeyword:append({"$", "@-@", "%"})
 Possible via [nvim-metals](https://github.com/scalameta/nvim-metals)
 
 ## Kotlin
+
 Install [kotlin-debug-adaptor](https://github.com/fwcd/kotlin-debug-adapter)
 
-Add the following to config
+Add the following to config:
+
 ```lua
 dap.adapters.kotlin = {
     type = "executable",
@@ -1265,7 +1285,6 @@ dap.configurations.ocaml = {
 }
 ```
 
-
 ## Dotnet
 
 Install [netcoredbg](https://github.com/Samsung/netcoredbg), either via:
@@ -1276,11 +1295,9 @@ Install [netcoredbg](https://github.com/Samsung/netcoredbg), either via:
 
 Note: On macOS arm64, you must compile the binaries yourself
 
-
 Add the adapter configuration:
 
 ```lua
-
 dap.adapters.coreclr = {
   type = 'executable',
   command = '/path/to/dotnet/netcoredbg/netcoredbg',
@@ -1301,10 +1318,9 @@ dap.configurations.cs = {
     end,
   },
 }
-
 ```
-Alternatively for macOS arm64, you can use this plugin: [netcoredbg-macOS-arm64.nvim](https://github.com/Cliffback/netcoredbg-macOS-arm64.nvim)
 
+Alternatively for macOS arm64, you can use this plugin: [netcoredbg-macOS-arm64.nvim](https://github.com/Cliffback/netcoredbg-macOS-arm64.nvim)
 
 For Windows, `set noshellslash` might be required in order for netcoredbg to find source references for breakpoints.
 
@@ -1344,7 +1360,6 @@ Install [elixir-ls](https://github.com/elixir-lsp/elixir-ls#building-and-running
 Add the adapter configuration:
 
 ```lua
-
 dap.adapters.mix_task = {
   type = 'executable',
   command = '/path/to/elixir-ls/debug_adapter.sh', -- debug_adapter.bat for windows
@@ -1417,11 +1432,12 @@ See the `Configuration` section in the
 [godot-vscode-plugin](https://github.com/godotengine/godot-vscode-plugin#gdscript-debugger)
 README for a description of the configuration properties.
 
-# Bash
+## Bash
 
 Make sure you have [nodejs](https://nodejs.org/en) installed. Otherwise, starting the debugger will exit with `127`.
 
 Add the adapter configuration :
+
 ```lua
 dap.adapters.bashdb = {
   type = 'executable';
@@ -1429,7 +1445,9 @@ dap.adapters.bashdb = {
   name = 'bashdb';
 }
 ```
-Add the configuration :
+
+Add the configuration:
+
 ```lua
 dap.configurations.sh = {
   {
