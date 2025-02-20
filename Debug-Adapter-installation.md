@@ -356,6 +356,11 @@ dap.configurations.rust = {
     initCommands = function()
       -- Find out where to look for the pretty printer Python module.
       local rustc_sysroot = vim.fn.trim(vim.fn.system 'rustc --print sysroot')
+      assert(
+        vim.v.shell_error == 0,
+        'failed to get rust sysroot using `rustc --print sysroot`: '
+          .. rustc_sysroot
+      )
       local script_file = rustc_sysroot .. '/lib/rustlib/etc/lldb_lookup.py'
       local commands_file = rustc_sysroot .. '/lib/rustlib/etc/lldb_commands'
 
