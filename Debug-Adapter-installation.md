@@ -347,47 +347,46 @@ dap.configurations.rust = dap.configurations.cpp
 
 ### Rust types
 
-You can get rust types by using the `rust-lldb` wrapper script (likely installed alongside rustc, or using rustup):
-
-```lua
-dap.adapters.lldb = {
-  {
-    -- ...
-    command = vim.fn.exepath('rust-lldb'), -- or put the absolute path to `rust-lldb` (e.g. `which rust-lldb`)
-    -- ...
-  }
-}
-```
-
-`rust-lldb` is a POSIX shell script and may not work (or even be installed) on Windows.
-
-You can also configure this manually instead:
+You can get rust types by adding:
 
 ```lua
 dap.configurations.rust = {
   {
     -- ... the previous config goes here ...,
     initCommands = function()
-      -- Find out where to look for the pretty printer Python module
-      local rustc_sysroot = vim.fn.trim(vim.fn.system('rustc --print sysroot'))
-
-      local script_import = 'command script import "' .. rustc_sysroot .. '/lib/rustlib/etc/lldb_lookup.py"'
+      -- Find out where to look for the pretty printer Python module.
+      local rustc_sysroot = vim.fn.trim(vim.fn.system 'rustc --print sysroot')
+      local script_file = rustc_sysroot .. '/lib/rustlib/etc/lldb_lookup.py'
       local commands_file = rustc_sysroot .. '/lib/rustlib/etc/lldb_commands'
 
-      local commands = {}
-      local file = io.open(commands_file, 'r')
-      if file then
-        for line in file:lines() do
-          table.insert(commands, line)
-        end
-        file:close()
-      end
-      table.insert(commands, 1, script_import)
-
-      return commands
+      -- The following is a table/list of lldb commands, which have a syntax
+      -- similar to shell commands.
+      --
+      -- To see which command options are supported, you can run these commands
+      -- in a shell:
+      --
+      --   * lldb --batch -o 'help command script import'
+      --   * lldb --batch -o 'help command source'
+      --
+      -- Commands prefixed with `?` are quiet on success (nothing is written to
+      -- debugger console if the command succeeds).
+      --
+      -- Prefixing a command with `!` enables error checking (if a command
+      -- prefixed with `!` fails, subsequent commands will not be run).
+      --
+      -- NOTE: it is possible to put these commands inside the ~/.lldbinit
+      -- config file instead, which would enable rust types globally for ALL
+      -- lldb sessions (i.e. including those run outside of nvim). However,
+      -- that may lead to conflicts when debugging other languages, as the type
+      -- formatters are merely regex-matched against type names. Also note that
+      -- .lldbinit doesn't support the `!` and `?` prefix shorthands.
+      return {
+        ([[!command script import '%s']]):format(script_file),
+        ([[command source '%s']]):format(commands_file),
+      }
     end,
     -- ...,
-  }
+  },
 }
 ```
 
